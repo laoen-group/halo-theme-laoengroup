@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:lang="${#locale.toLanguageTag}"
+      th:fragment="html (head, content)"
+      th:attr="data-default-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-color-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-card-style=${theme.config?.appearance?.card_style ?: 'glass'},data-primary-color=${theme.config?.brand?.primary_color ?: '#0052D9'}"
+      th:style="|--brand: ${theme.config?.brand?.primary_color ?: '#0052D9'}; --container-width: ${theme.config?.appearance?.container_width ?: 1200}px;|">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" th:content="${theme.config?.brand?.primary_color ?: '#0052D9'}" content="#0052D9" />
+  <th:block th:if="${head != null}">
+    <th:block th:replace="${head}" />
+  </th:block>
+  <title th:if="${head == null}" th:text="${site.title}">老恩集团</title>
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = window.localStorage.getItem('laoen-color-scheme'); } catch (e) { saved = null; }
+      var scheme = saved || root.getAttribute('data-default-scheme') || 'auto';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var effectiveDark = scheme === 'dark' || (scheme === 'auto' && prefersDark);
+      if (effectiveDark) {
+        root.setAttribute('data-theme', 'dark');
+      }
+      root.setAttribute('data-color-scheme', scheme);
+      root.setAttribute('data-scheme-mode', scheme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && effectiveDark) {
+        meta.setAttribute('content', '#060b16');
+      }
+    })();
+  </script>
+  <script th:inline="javascript">
+    window.LAOEN_I18N = {
+      tocEmpty: /*[[#{post.tocEmpty}]]*/ "本文暂无小标题",
+      readingTimeBefore: /*[[#{post.readingTimeBefore}]]*/ "约",
+      readingTimeAfter: /*[[#{post.readingTimeAfter}]]*/ "分钟阅读",
+      copied: /*[[#{common.copied}]]*/ "已复制链接",
+      linkCopied: /*[[#{common.linkCopied}]]*/ "链接已复制",
+      copyPrompt: /*[[#{common.copyPrompt}]]*/ "请复制文章链接",
+      required: /*[[#{contact.required}]]*/ "请填写带 * 的必填项，并检查邮箱格式",
+      mailtoOpened: /*[[#{contact.mailtoOpened}]]*/ "已为您打开邮件客户端，请确认后发送",
+      submitSuccess: /*[[#{contact.submitSuccess}]]*/ "留言提交成功，我们会尽快与您联系",
+      submitFailed: /*[[#{contact.submitFailed}]]*/ "提交失败，请稍后重试或直接致电联系我们"
+    };
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" th:text="#{common.skipToContent}">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <th:block th:replace="~{modules/header :: header}"></th:block>
+  <main class="site-main" id="main">
+    <th:block th:replace="${content}"></th:block>
+  </main>
+  <th:block th:replace="~{modules/footer :: footer}"></th:block>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" th:aria-label="#{common.backToTop}">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+  <script th:src="@{/assets/js/main.js}"></script>
+  <halo:footer />
+</body>
+</html>

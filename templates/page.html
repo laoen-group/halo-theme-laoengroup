@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="|${singlePage.spec.title} - ${site.title}|">页面</title>
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="${singlePage.spec.title}">页面标题</span>
+        </nav>
+        <h1 th:text="${singlePage.spec.title}">页面标题</h1>
+        <p class="page-hero__desc"
+           th:if="${singlePage.status != null and not #strings.isEmpty(singlePage.status.excerpt)}"
+           th:text="${singlePage.status.excerpt}">页面摘要</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="page-content__narrow">
+        <div class="prose" th:utext="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content) ? singlePage.content.content : ''}">页面正文</div>
+        <th:block th:if="${singlePage.spec != null and singlePage.spec.allowComment != null and singlePage.spec.allowComment}">
+          <th:block th:replace="~{modules/comment :: comments(post=${singlePage}, kind='SinglePage')}"></th:block>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</th:block>
+</html>

@@ -1,0 +1,31 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<th:block th:fragment="tree(menuItems, isSub)">
+  <ul th:if="${menuItems != null and not #lists.isEmpty(menuItems)}"
+      th:classappend="${isSub != null and isSub} ? ('site-nav' + '_' + '_' + 'sub') : ('site-nav' + '_' + '_' + 'list')">
+    <li class="site-nav__item"
+        th:each="menuItem : ${menuItems}"
+        th:classappend="${menuItem.children != null and not #lists.isEmpty(menuItem.children)} ? 'has-children' : ''">
+      <a class="site-nav__link"
+         th:if="${menuItem != null and menuItem.status != null and not #strings.isEmpty(menuItem.status.href)}"
+         th:href="@{${menuItem.status.href}}"
+         th:text="${menuItem.status.displayName}"
+         th:target="${menuItem.spec != null and menuItem.spec.target != null ? menuItem.spec.target.value : '_self'}">菜单</a>
+      <a class="site-nav__link"
+         th:unless="${menuItem != null and menuItem.status != null and not #strings.isEmpty(menuItem.status.href)}"
+         th:text="${menuItem.status != null ? menuItem.status.displayName : '菜单'}">菜单</a>
+      <span class="site-nav__arrow"
+            th:if="${menuItem.children != null and not #lists.isEmpty(menuItem.children)}"
+            aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+      <th:block th:if="${menuItem.children != null and not #lists.isEmpty(menuItem.children)}">
+        <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${menuItem.children}, isSub=true)}"></th:block>
+      </th:block>
+    </li>
+  </ul>
+</th:block>

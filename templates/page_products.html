@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{pageProducts.title} + ' - ' + ${site.title}">产品与服务</title>
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{pageProducts.title}">产品与服务</span>
+        </nav>
+        <h1 th:text="${theme.config?.products?.intro_title ?: (singlePage.spec.title ?: #messages.msg('pageProducts.title'))}">产品与服务</h1>
+        <p class="page-hero__desc"
+           th:text="${theme.config?.products?.intro_desc ?: '围绕产业数字化全生命周期，老恩集团构建了覆盖平台、应用与服务的完整能力体系。'}">
+          围绕产业数字化全生命周期，老恩集团构建了覆盖平台、应用与服务的完整能力体系。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="page-content__narrow" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}">
+        <div class="prose" th:utext="${singlePage.content.content}">产品服务介绍正文</div>
+      </div>
+
+      <div class="product-list" th:if="${theme.config?.products?.items != null and not #lists.isEmpty(theme.config?.products.items)}">
+        <article class="product-item" th:each="item, stat : ${theme.config?.products.items}">
+          <span class="product-item__index" th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+          <div>
+            <div class="product-item__head">
+              <h3 th:text="${item.title}">老恩工业互联网平台</h3>
+              <span class="product-item__tagline" th:text="${item.tagline}">连接设备、数据与业务</span>
+            </div>
+            <p class="product-item__desc" th:text="${item.desc}">产品描述</p>
+            <div class="product-item__features" th:if="${not #strings.isEmpty(item.features)}">
+              <span th:each="feature : ${#strings.arraySplit(item.features, '|')}"
+                    th:text="${#strings.trim(feature)}">核心能力</span>
+            </div>
+          </div>
+          <a class="product-item__arrow" th:href="@{/contact}" th:aria-label="|咨询${item.title}|">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </article>
+      </div>
+      <div class="empty-state" th:if="${theme.config?.products?.items == null or #lists.isEmpty(theme.config?.products.items)}">
+        <p th:text="#{pageProducts.empty}">请先在主题设置中配置产品与服务列表。</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <span class="section-heading__eyebrow">GET A PROPOSAL</span>
+          <h2>需要更适合您业务场景的方案？</h2>
+          <p>告诉我们您的行业、规模与目标，老恩集团将为您提供定制化的产品组合与实施建议。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" th:href="@{/contact}">获取方案建议</a>
+          <a class="cta__phone" th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}"
+             th:href="|tel:${theme.config?.contact.phone}|">
+            <small th:text="#{common.hotline}">服务热线</small>
+            <strong th:text="${theme.config?.contact.phone}">0515-8888 8888</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</th:block>
+</html>

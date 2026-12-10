@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="|${site.title} - ${theme.config?.brand?.slogan ?: '以数字技术，驱动产业向新'}|">老恩集团</title>
+</th:block>
+<th:block th:fragment="content">
+
+  <!-- 首屏 -->
+  <section class="hero" th:classappend="${theme.config?.appearance?.show_backdrop} ? 'hero--backdrop' : ''">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="hero__orb hero__orb--one"></span>
+      <span class="hero__orb hero__orb--two"></span>
+      <span class="hero__grid"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__copy reveal">
+        <span class="hero__badge">
+          <i aria-hidden="true"></i>
+          <span th:text="${theme.config?.home?.hero_badge ?: theme.config?.brand?.company_name ?: '盐城老恩科技集团股份有限公司'}">盐城老恩科技集团股份有限公司</span>
+        </span>
+        <h1 class="hero__title">
+          <span th:text="${theme.config?.home?.hero_title ?: '以数字技术'}">以数字技术</span>
+          <em th:text="${theme.config?.home?.hero_accent ?: '驱动产业向新'}">驱动产业向新</em>
+        </h1>
+        <p class="hero__desc" th:text="${theme.config?.home?.hero_desc ?: '老恩集团面向工业制造、园区运营与产业服务，提供数字化平台、智能物联与绿色能源解决方案。'}">
+          老恩集团面向工业制造、园区运营与产业服务，提供数字化平台、智能物联与绿色能源解决方案。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg"
+             th:href="@{${theme.config?.home?.hero_primary_url ?: '/products'}}">
+            <span th:text="${theme.config?.home?.hero_primary_text ?: '探索产品与服务'}">探索产品与服务</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost btn--lg"
+             th:href="@{${theme.config?.home?.hero_secondary_url ?: '/about'}}"
+             th:text="${theme.config?.home?.hero_secondary_text ?: '了解老恩集团'}">了解老恩集团</a>
+        </div>
+        <ul class="hero__points">
+          <li>自主研发平台</li>
+          <li>全国服务网络</li>
+          <li>全周期交付</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="cockpit">
+          <div class="cockpit__top">
+            <span class="cockpit__brand"><i></i>LAOEN INDUSTRY CLOUD</span>
+            <span class="cockpit__live">实时运行</span>
+          </div>
+          <div class="cockpit__body">
+            <div class="cockpit__side">
+              <span class="cockpit__nav is-active"></span>
+              <span class="cockpit__nav"></span>
+              <span class="cockpit__nav"></span>
+              <span class="cockpit__nav"></span>
+            </div>
+            <div class="cockpit__main">
+              <div class="cockpit__metrics">
+                <div class="cockpit__metric">
+                  <small>设备在线率</small>
+                  <strong>99.2<em>%</em></strong>
+                  <span class="cockpit__spark"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="cockpit__metric">
+                  <small>本月节能量</small>
+                  <strong>18.6<em>%</em></strong>
+                  <span class="cockpit__spark cockpit__spark--alt"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="cockpit__chart">
+                <span class="cockpit__chart-title">产能趋势</span>
+                <div class="cockpit__bars">
+                  <i style="--h: 42%"></i><i style="--h: 58%"></i><i style="--h: 47%"></i><i style="--h: 72%"></i><i style="--h: 63%"></i><i style="--h: 86%"></i><i style="--h: 78%"></i><i style="--h: 94%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cockpit__float cockpit__float--one">
+            <span class="dot dot--green"></span>
+            <div><small>智能工厂</small><strong>运行正常</strong></div>
+          </div>
+          <div class="cockpit__float cockpit__float--two">
+            <span class="dot dot--blue"></span>
+            <div><small>数据接入</small><strong>128,640 点</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__marquee" th:if="${not #strings.isEmpty(theme.config?.home?.partners)}" aria-hidden="true">
+      <div class="hero__marquee-track">
+        <span th:each="partner : ${#strings.arraySplit(theme.config?.home.partners, ',')}" th:text="${#strings.trim(partner)}">合作伙伴</span>
+        <span th:each="partner : ${#strings.arraySplit(theme.config?.home.partners, ',')}" th:text="${#strings.trim(partner)}">合作伙伴</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键数据 -->
+  <section class="section stats-section" th:if="${theme.config?.home?.stats != null and not #lists.isEmpty(theme.config?.home.stats)}">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal" th:each="stat : ${theme.config?.home.stats}">
+          <strong class="stat__num">
+            <span class="stat__value" th:text="${stat.value}">12</span><em th:text="${stat.suffix}">年</em>
+          </strong>
+          <span class="stat__label" th:text="${stat.label}">产业数字化深耕</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 业务板块 -->
+  <section class="section" id="business" th:if="${theme.config?.home?.business != null and not #lists.isEmpty(theme.config?.home.business)}">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-heading__eyebrow">BUSINESS MATRIX</span>
+        <h2>多元业务，协同生长</h2>
+        <p>围绕产业数字化的关键环节，构建平台、应用与服务协同的业务矩阵。</p>
+      </div>
+      <div class="business-grid">
+        <a class="business-card reveal"
+           th:each="item : ${theme.config?.home.business}"
+           th:href="@{/products}"
+           th:classappend="|business-card--${item.icon}|">
+          <span class="business-card__icon" th:switch="${item.icon}">
+            <th:block th:case="'chip'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="14" height="14" rx="3" />
+                <rect x="13" y="13" width="6" height="6" rx="1.5" />
+                <path d="M12 4v5M16 4v5M20 4v5M12 23v5M16 23v5M20 23v5M4 12h5M4 16h5M4 20h5M23 12h5M23 16h5M23 20h5" />
+              </svg>
+            </th:block>
+            <th:block th:case="'cloud'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 24.5h13a5 5 0 0 0 .7-9.95A7.5 7.5 0 0 0 8.7 13.4a5.6 5.6 0 0 0 .8 11.1Z" />
+                <path d="M13 20.5h6M16 17.5v6" />
+              </svg>
+            </th:block>
+            <th:block th:case="'energy'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 4 9 18h6l-1 10 8.5-14h-6l1-10Z" />
+              </svg>
+            </th:block>
+            <th:block th:case="'chain'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 19a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-1.5 1.5" />
+                <path d="M19 13a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l1.5-1.5" />
+              </svg>
+            </th:block>
+            <th:block th:case="'service'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="11" r="5" />
+                <path d="M6 27a10 10 0 0 1 20 0" />
+              </svg>
+            </th:block>
+            <th:block th:case="'capital'">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12 16 5l11 7M7 12v12M13 12v12M19 12v12M25 12v12M4 27h24" />
+              </svg>
+            </th:block>
+            <th:block th:case="*">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 26h24M7 26V15M13 26V9M19 26V18M25 26V12" />
+              </svg>
+            </th:block>
+          </span>
+          <span class="business-card__en" th:text="${item.en}">INDUSTRIAL INTELLIGENCE</span>
+          <h3 th:text="${item.title}">工业智能</h3>
+          <p th:text="${item.desc}">以工业互联网平台连接设备、产线与数据。</p>
+          <span class="business-card__link">
+            了解能力
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解决方案 -->
+  <section class="section section--tint" id="solutions" th:if="${theme.config?.home?.solutions != null and not #lists.isEmpty(theme.config?.home.solutions)}">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-heading__eyebrow">SOLUTIONS</span>
+        <h2>把方案落到产业现场</h2>
+        <p>不止于系统交付，更关注方案能否真正改变生产效率与经营质量。</p>
+      </div>
+      <div class="solutions" data-tabs>
+        <div class="solutions__nav reveal" role="tablist" aria-label="解决方案切换">
+          <button class="solutions__tab"
+                  type="button"
+                  role="tab"
+                  th:each="item, stat : ${theme.config?.home.solutions}"
+                  th:classappend="${stat.index == 0} ? 'is-active' : ''"
+                  th:attr="data-tab-target=|sol-${stat.index}|,aria-selected=${stat.index == 0},aria-controls=|sol-${stat.index}|"
+                  th:text="${item.title}">智能制造</button>
+        </div>
+        <div class="solutions__panels reveal">
+          <div class="solutions__panel"
+               th:each="item, stat : ${theme.config?.home.solutions}"
+               th:id="|sol-${stat.index}|"
+               th:classappend="${stat.index == 0} ? 'is-active' : ''"
+               role="tabpanel">
+            <div class="solutions__content">
+              <h3 th:text="${item.title}">智能制造</h3>
+              <p class="solutions__desc" th:text="${item.desc}">从单点自动化走向全局智能化。</p>
+              <ul class="check-list" th:if="${not #strings.isEmpty(item.bullets)}">
+                <li th:each="bullet : ${#strings.arraySplit(item.bullets, '|')}">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 4.5 4.5L19 7" />
+                  </svg>
+                  <span th:text="${#strings.trim(bullet)}">设备物联与实时监控</span>
+                </li>
+              </ul>
+              <div class="solutions__metric">
+                <strong th:text="${item.metric}">18.6%</strong>
+                <span th:text="${item.metric_label}">平均综合能耗下降</span>
+              </div>
+            </div>
+            <div class="solutions__visual" aria-hidden="true">
+              <div class="flow">
+                <div class="flow__node"><span>01</span><strong>数据采集</strong><small>设备 / 产线 / 系统</small></div>
+                <div class="flow__line"></div>
+                <div class="flow__node"><span>02</span><strong>平台治理</strong><small>清洗 / 建模 / 指标</small></div>
+                <div class="flow__line"></div>
+                <div class="flow__node"><span>03</span><strong>智能决策</strong><small>分析 / 预测 / 优化</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客户案例 -->
+  <section class="section" id="cases" th:if="${theme.config?.home?.cases != null and not #lists.isEmpty(theme.config?.home.cases)}">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-heading__eyebrow">CUSTOMER STORIES</span>
+        <h2>与客户一起，把价值做出来</h2>
+        <p>从制造现场到产业园区，老恩集团与客户共同探索可持续的数字化路径。</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card reveal" th:each="item, stat : ${theme.config?.home.cases}">
+          <span class="case-card__index" th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+          <span class="case-card__industry" th:text="${item.industry}">新能源</span>
+          <h3 th:text="${item.title}">某新能源电池工厂</h3>
+          <p th:text="${item.desc}">通过设备物联与能耗管理平台，实现产线透明化与能耗精细化管理。</p>
+          <div class="case-card__result">
+            <strong th:text="${item.metric}">-18.6%</strong>
+            <span th:text="${item.metric_label}">综合能耗</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻动态 -->
+  <section class="section section--tint" id="news"
+           th:if="${theme.config?.home?.show_news ?: true}">
+    <div class="container">
+      <div class="section-heading section-heading--row reveal">
+        <div>
+          <span class="section-heading__eyebrow">NEWS &amp; INSIGHTS</span>
+          <h2 th:text="${theme.config?.news?.section_title ?: '新闻与洞察'}">新闻与洞察</h2>
+          <p th:text="${theme.config?.news?.section_desc ?: '关注老恩集团的最新动态，洞察产业数字化的趋势与实践。'}">关注老恩集团的最新动态。</p>
+        </div>
+        <a class="link-arrow" th:href="@{${site.routes.archivesUri}}">
+          <span th:text="#{home.newsAll}">查看全部</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      <div th:with="latestPosts=${postFinder.list(1, theme.config?.news?.page_size ?: 3)}">
+        <div class="post-grid" th:if="${latestPosts != null and not #lists.isEmpty(latestPosts.items)}">
+          <th:block th:each="post : ${latestPosts.items}">
+            <th:block th:replace="~{modules/post-card :: card(post=${post})}"></th:block>
+          </th:block>
+        </div>
+        <div class="empty-state" th:if="${latestPosts == null or #lists.isEmpty(latestPosts.items)}">
+          <p th:text="#{home.newsEmpty}">暂无新闻内容，发布文章后将自动展示在这里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务优势 -->
+  <section class="section" th:if="${theme.config?.home?.advantages != null and not #lists.isEmpty(theme.config?.home.advantages)}">
+    <div class="container">
+      <div class="advantage-layout">
+        <div class="section-heading section-heading--left reveal">
+          <span class="section-heading__eyebrow">WHY LAOEN</span>
+          <h2>选择老恩的四个理由</h2>
+          <p>我们以务实的工程能力与长期的服务承诺，成为产业客户可信赖的数字化伙伴。</p>
+        </div>
+        <div class="advantage-list">
+          <div class="advantage reveal" th:each="item, stat : ${theme.config?.home.advantages}">
+            <span class="advantage__num" th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+            <div>
+              <h3 th:text="${item.title}">懂产业的技术团队</h3>
+              <p th:text="${item.desc}">核心团队来自工业、能源与互联网领域。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作伙伴 -->
+  <section class="partners-section" th:if="${not #strings.isEmpty(theme.config?.home?.partners)}">
+    <div class="container">
+      <p class="partners-section__title">与优秀的伙伴同行</p>
+    </div>
+    <div class="partners" aria-hidden="true">
+      <div class="partners__track">
+        <span th:each="partner : ${#strings.arraySplit(theme.config?.home.partners, ',')}" th:text="${#strings.trim(partner)}">中国移动</span>
+        <span th:each="partner : ${#strings.arraySplit(theme.config?.home.partners, ',')}" th:text="${#strings.trim(partner)}">中国移动</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动呼吁 -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <span class="section-heading__eyebrow">START A CONVERSATION</span>
+          <h2>让下一个产业数字化项目，从一次交流开始</h2>
+          <p>告诉我们您的业务挑战，老恩集团将为您提供专属的解决方案建议。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" th:href="@{/contact}">预约方案沟通</a>
+          <a class="cta__phone" th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}"
+             th:href="|tel:${theme.config?.contact.phone}|">
+            <small th:text="#{common.hotline}">服务热线</small>
+            <strong th:text="${theme.config?.contact.phone}">0515-8888 8888</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</th:block>
+</html>

@@ -1,0 +1,511 @@
+# Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+# 软件名称：老恩集团官方网站主题软件
+# 软件版本：V1.0
+# 著作权人：盐城老恩科技集团股份有限公司
+
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: theme-laoen-setting
+spec:
+  forms:
+    - group: brand
+      label: 品牌信息
+      formSchema:
+        - $formkit: text
+          name: company_name
+          label: 公司全称
+          value: 盐城老恩科技集团股份有限公司
+        - $formkit: text
+          name: company_short
+          label: 品牌简称
+          value: 老恩集团
+        - $formkit: text
+          name: company_en
+          label: 英文名称
+          value: LAOEN TECHNOLOGY GROUP
+        - $formkit: attachment
+          name: logo
+          label: 站点 Logo（浅色模式）
+          help: 建议使用透明背景的 PNG 或 SVG，留空则使用系统设置的 Logo，再留空则显示内置品牌标识
+          value: ""
+          width: 12rem
+          aspectRatio: 3/1
+          accepts:
+            - "image/png"
+            - "image/jpeg"
+            - "image/webp"
+            - "image/svg+xml"
+        - $formkit: attachment
+          name: logo_dark
+          label: 深色模式 Logo
+          help: 可选，留空时深色模式沿用浅色 Logo
+          value: ""
+          width: 12rem
+          aspectRatio: 3/1
+          accepts:
+            - "image/png"
+            - "image/jpeg"
+            - "image/webp"
+            - "image/svg+xml"
+        - $formkit: number
+          name: logo_height
+          label: Logo 显示高度（px）
+          value: 36
+          validation: "required|min:16|max:120"
+        - $formkit: text
+          name: slogan
+          label: 品牌主张
+          value: 以数字技术，驱动产业向新
+        - $formkit: color
+          name: primary_color
+          label: 品牌主色
+          value: "#0052D9"
+
+    - group: appearance
+      label: 外观与体验
+      formSchema:
+        - $formkit: select
+          name: color_scheme
+          label: 默认配色
+          value: auto
+          options:
+            - label: 跟随系统
+              value: auto
+            - label: 浅色
+              value: light
+            - label: 深色
+              value: dark
+        - $formkit: number
+          name: container_width
+          label: 内容区最大宽度（px）
+          value: 1200
+          validation: "required|min:960|max:1600"
+        - $formkit: switch
+          name: show_backdrop
+          label: 开启首屏动态网格背景
+          value: true
+        - $formkit: radio
+          name: card_style
+          label: 卡片风格
+          value: glass
+          options:
+            - label: 轻盈玻璃
+              value: glass
+            - label: 纯色简约
+              value: solid
+
+    - group: home
+      label: 首页内容
+      formSchema:
+        - $formkit: text
+          name: hero_badge
+          label: 首屏标签
+          value: 盐城老恩科技集团股份有限公司
+        - $formkit: text
+          name: hero_title
+          label: 首屏主标题
+          value: 以数字技术
+        - $formkit: text
+          name: hero_accent
+          label: 首屏强调词
+          value: 驱动产业向新
+        - $formkit: textarea
+          name: hero_desc
+          label: 首屏描述
+          value: 老恩集团面向工业制造、园区运营与产业服务，提供数字化平台、智能物联与绿色能源解决方案，让技术真正走进产业现场。
+        - $formkit: text
+          name: hero_primary_text
+          label: 主按钮文字
+          value: 探索产品与服务
+        - $formkit: text
+          name: hero_primary_url
+          label: 主按钮链接
+          value: /products
+        - $formkit: text
+          name: hero_secondary_text
+          label: 次按钮文字
+          value: 了解老恩集团
+        - $formkit: text
+          name: hero_secondary_url
+          label: 次按钮链接
+          value: /about
+        - $formkit: array
+          name: stats
+          label: 关键数据
+          value:
+            - value: "12"
+              suffix: "年"
+              label: 产业数字化深耕
+            - value: "300"
+              suffix: "+"
+              label: 服务企业与机构
+            - value: "60"
+              suffix: "+"
+              label: 业务覆盖城市
+            - value: "98"
+              suffix: "%"
+              label: 客户持续合作率
+          children:
+            - $formkit: text
+              name: value
+              label: 数值
+            - $formkit: text
+              name: suffix
+              label: 单位
+            - $formkit: text
+              name: label
+              label: 说明
+        - $formkit: array
+          name: business
+          label: 业务板块
+          value:
+            - icon: chip
+              title: 工业智能
+              en: INDUSTRIAL INTELLIGENCE
+              desc: 以工业互联网平台连接设备、产线与数据，构建可视、可算、可控的智能工厂底座。
+            - icon: cloud
+              title: 数字平台
+              en: DIGITAL PLATFORM
+              desc: 提供集团级数据中台与业务中台，打通研产供销服全链路，释放数据要素价值。
+            - icon: energy
+              title: 绿色能源
+              en: GREEN ENERGY
+              desc: 面向园区与工厂提供光伏、储能与能耗管理一体化方案，助力双碳目标落地。
+            - icon: chain
+              title: 供应链服务
+              en: SUPPLY CHAIN
+              desc: 依托数字化供应链协同网络，为制造企业提供采购、仓储、物流与金融协同服务。
+            - icon: service
+              title: 企业服务
+              en: ENTERPRISE SERVICE
+              desc: 提供咨询规划、系统集成、运维托管与数字化人才培养的一站式专业服务。
+            - icon: capital
+              title: 产业投资
+              en: INDUSTRY INVESTMENT
+              desc: 聚焦硬科技与先进制造，以产业资本链接创新企业，共建区域产业生态。
+          children:
+            - $formkit: select
+              name: icon
+              label: 图标
+              value: chip
+              options:
+                - label: 芯片 / 工业智能
+                  value: chip
+                - label: 云 / 数字平台
+                  value: cloud
+                - label: 能源 / 绿色低碳
+                  value: energy
+                - label: 供应链 / 链接
+                  value: chain
+                - label: 服务 / 企业服务
+                  value: service
+                - label: 资本 / 产业投资
+                  value: capital
+            - $formkit: text
+              name: title
+              label: 板块名称
+            - $formkit: text
+              name: en
+              label: 英文名称
+            - $formkit: textarea
+              name: desc
+              label: 板块描述
+        - $formkit: array
+          name: solutions
+          label: 解决方案
+          value:
+            - title: 智能制造
+              desc: 从单点自动化走向全局智能化，让每一道工序都可度量、可优化。
+              bullets: 设备物联与实时监控|生产排程与质量追溯|能耗分析与碳排管理|数字孪生产线仿真
+              metric: "18.6%"
+              metric_label: 平均综合能耗下降
+            - title: 智慧园区
+              desc: 以数字底座连接人、事、物，打造安全、高效、绿色的现代产业园区。
+              bullets: 园区一张图运营中心|智慧安防与通行管理|能源与环境监测|企业服务与招商协同
+              metric: "32%"
+              metric_label: 园区运营效率提升
+            - title: 数字营销
+              desc: 以数据洞察驱动品牌增长，构建从公域获客到私域运营的完整闭环。
+              bullets: 全域数据资产沉淀|客户旅程精细运营|内容与活动数字化|经营分析驾驶舱
+              metric: "2.4x"
+              metric_label: 线索转化效率提升
+          children:
+            - $formkit: text
+              name: title
+              label: 方案名称
+            - $formkit: textarea
+              name: desc
+              label: 方案描述
+            - $formkit: textarea
+              name: bullets
+              label: 能力要点（用 | 分隔）
+            - $formkit: text
+              name: metric
+              label: 核心指标数值
+            - $formkit: text
+              name: metric_label
+              label: 核心指标说明
+        - $formkit: array
+          name: advantages
+          label: 服务优势
+          value:
+            - title: 懂产业的技术团队
+              desc: 核心团队来自工业、能源与互联网领域，既懂业务现场，也懂技术实现。
+            - title: 全生命周期的交付
+              desc: 从咨询规划、方案设计到实施交付与运维托管，提供端到端的持续服务。
+            - title: 自主可控的产品体系
+              desc: 核心平台与组件自主研发，支持私有化部署与信创环境适配。
+            - title: 长期主义的伙伴关系
+              desc: 以客户经营结果为目标，建立长期陪伴式的数字化合作关系。
+          children:
+            - $formkit: text
+              name: title
+              label: 优势标题
+            - $formkit: textarea
+              name: desc
+              label: 优势说明
+        - $formkit: array
+          name: cases
+          label: 客户案例
+          value:
+            - industry: 新能源
+              title: 某新能源电池工厂
+              desc: 通过设备物联与能耗管理平台，实现产线透明化与能耗精细化管理。
+              metric: "18.6%"
+              metric_label: 综合能耗下降
+            - industry: 装备制造
+              title: 某高端装备制造集团
+              desc: 以数据中台打通研产供销数据，构建集团统一的经营分析体系。
+              metric: "2.4x"
+              metric_label: 决策响应效率
+            - industry: 产业园区
+              title: 某省级智慧产业园区
+              desc: 融合安防、通行、能源与企业服务，打造一体化园区运营平台。
+              metric: "32%"
+              metric_label: 运营效率提升
+          children:
+            - $formkit: text
+              name: industry
+              label: 行业标签
+            - $formkit: text
+              name: title
+              label: 案例标题
+            - $formkit: textarea
+              name: desc
+              label: 案例描述
+            - $formkit: text
+              name: metric
+              label: 成果数值
+            - $formkit: text
+              name: metric_label
+              label: 成果说明
+        - $formkit: textarea
+          name: partners
+          label: 合作伙伴
+          value: 中国移动,中国电信,华为云,阿里云,用友网络,浪潮信息,施耐德电气,西门子
+        - $formkit: switch
+          name: show_news
+          label: 显示新闻动态模块
+          value: true
+
+    - group: news
+      label: 新闻资讯
+      formSchema:
+        - $formkit: text
+          name: section_title
+          label: 模块标题
+          value: 新闻与洞察
+        - $formkit: textarea
+          name: section_desc
+          label: 模块描述
+          value: 关注老恩集团的最新动态，洞察产业数字化的趋势与实践。
+        - $formkit: number
+          name: page_size
+          label: 首页新闻展示数量
+          value: 3
+          validation: "required|min:1|max:12"
+
+    - group: products
+      label: 产品服务
+      formSchema:
+        - $formkit: text
+          name: intro_title
+          label: 页面标题
+          value: 产品与服务
+        - $formkit: textarea
+          name: intro_desc
+          label: 页面描述
+          value: 围绕产业数字化全生命周期，老恩集团构建了覆盖平台、应用与服务的完整能力体系。
+        - $formkit: array
+          name: items
+          label: 产品与服务列表
+          value:
+            - title: 老恩工业互联网平台
+              tagline: 连接设备、数据与业务
+              desc: 面向离散制造与流程制造企业，提供设备接入、数据采集、生产监控与分析优化的一体化平台。
+              features: 支持 200+ 工业协议|百万级设备并发接入|低代码组态与看板|私有化与信创部署
+            - title: 老恩数据中台
+              tagline: 让数据成为生产要素
+              desc: 打通企业多源业务系统，构建统一数据标准、资产目录与指标体系的集团级数据底座。
+              features: 数据集成与治理|指标与标签体系|实时与离线计算|数据资产运营
+            - title: 老恩智慧园区
+              tagline: 一屏掌控园区运营
+              desc: 融合安防、通行、能源、环境与物业服务，构建可感知、可联动、可运营的智慧园区。
+              features: 园区数字孪生|智慧安防联动|能耗与碳排监测|企业服务门户
+            - title: 老恩绿色能源管理
+              tagline: 用数据管理每一度电
+              desc: 面向工厂与园区提供光伏、储能、充电与能耗管理协同方案，支撑绿色低碳转型。
+              features: 源网荷储协同|能耗分项计量|碳资产核算|节能策略优化
+            - title: 老恩供应链协同
+              tagline: 让供应链更敏捷
+              desc: 以订单为牵引，连接供应商、仓储与物流，提升制造企业供应链的韧性与响应速度。
+              features: 供应商协同|智能仓储|运输可视化|供应链金融对接
+            - title: 老恩数字化咨询
+              tagline: 从战略到落地
+              desc: 提供数字化战略规划、业务流程重构、系统选型与实施监理等专业咨询服务。
+              features: 数字化成熟度评估|蓝图规划|流程优化|实施监理
+          children:
+            - $formkit: text
+              name: title
+              label: 产品名称
+            - $formkit: text
+              name: tagline
+              label: 一句话定位
+            - $formkit: textarea
+              name: desc
+              label: 产品描述
+            - $formkit: textarea
+              name: features
+              label: 核心能力（用 | 分隔）
+
+    - group: about
+      label: 关于我们
+      formSchema:
+        - $formkit: text
+          name: hero_title
+          label: 页面标题
+          value: 关于老恩
+        - $formkit: textarea
+          name: hero_desc
+          label: 页面描述
+          value: 我们相信，技术的价值在于解决真实的产业问题。老恩集团以长期主义深耕产业数字化，与客户一起把想法变成可持续的经营成果。
+        - $formkit: array
+          name: values
+          label: 核心价值观
+          value:
+            - title: 客户价值
+              desc: 以客户经营结果为出发点，做难而正确的事。
+            - title: 技术务实
+              desc: 不追逐概念，让每一项技术都经得起现场检验。
+            - title: 长期主义
+              desc: 用持续投入换取长期信任，与伙伴共同成长。
+            - title: 开放共创
+              desc: 与产业伙伴协同创新，共建开放共赢的生态。
+          children:
+            - $formkit: text
+              name: title
+              label: 标题
+            - $formkit: textarea
+              name: desc
+              label: 说明
+        - $formkit: array
+          name: milestones
+          label: 发展历程
+          value:
+            - year: "2014"
+              title: 公司成立
+              desc: 老恩科技在江苏盐城成立，聚焦企业信息化服务。
+            - year: "2017"
+              title: 布局工业互联网
+              desc: 发布首个工业设备物联平台，服务区域制造企业。
+            - year: "2020"
+              title: 集团化发展
+              desc: 完成集团化组建，形成数字平台、智能物联与绿色能源三大业务方向。
+            - year: "2023"
+              title: 能力全面升级
+              desc: 数据中台与智慧园区产品落地，服务网络覆盖全国六十余座城市。
+            - year: "2026"
+              title: 迈向产业智能
+              desc: 发布产业智能体战略，推动人工智能与产业场景深度融合。
+          children:
+            - $formkit: text
+              name: year
+              label: 年份
+            - $formkit: text
+              name: title
+              label: 事件标题
+            - $formkit: textarea
+              name: desc
+              label: 事件描述
+        - $formkit: array
+          name: honors
+          label: 荣誉资质
+          value:
+            - year: "2025"
+              title: 国家高新技术企业
+            - year: "2024"
+              title: 江苏省专精特新中小企业
+            - year: "2024"
+              title: 工业互联网平台优秀服务商
+            - year: "2023"
+              title: ISO 9001 质量管理体系认证
+            - year: "2023"
+              title: 信息安全管理体系认证
+            - year: "2022"
+              title: 盐城市数字经济示范企业
+          children:
+            - $formkit: text
+              name: year
+              label: 年份
+            - $formkit: text
+              name: title
+              label: 荣誉名称
+
+    - group: contact
+      label: 联系与留言
+      formSchema:
+        - $formkit: text
+          name: phone
+          label: 联系电话
+          value: 0515-8888 8888
+        - $formkit: text
+          name: email
+          label: 商务邮箱
+          value: business@laoen.group
+        - $formkit: text
+          name: address
+          label: 集团地址
+          value: 江苏省盐城市盐南高新区老恩科技园 1 号楼
+        - $formkit: text
+          name: work_time
+          label: 工作时间
+          value: 周一至周五 09:00 - 18:00
+        - $formkit: text
+          name: form_action
+          label: 留言提交地址
+          placeholder: 填写接收留言的接口地址，留空则使用邮件方式
+        - $formkit: textarea
+          name: map_url
+          label: 地图嵌入地址
+          placeholder: 填写地图服务商提供的 iframe 地址，留空则不显示地图
+
+    - group: footer
+      label: 页脚与备案
+      formSchema:
+        - $formkit: text
+          name: copyright
+          label: 版权信息
+          value: © 2026 盐城老恩科技集团股份有限公司 版权所有
+        - $formkit: text
+          name: icp
+          label: ICP 备案号
+          value: 苏ICP备XXXXXXXX号-1
+        - $formkit: text
+          name: police
+          label: 公安备案号
+          placeholder: 苏公网安备 XXXXXXXXXXXXXX 号
+        - $formkit: text
+          name: wechat
+          label: 微信公众号
+          value: 老恩科技集团

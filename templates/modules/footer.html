@@ -1,0 +1,102 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<footer class="site-footer" th:fragment="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand brand--footer" th:href="@{/}"
+           th:with="logoLight=${theme.config?.brand?.logo ?: site.logo},
+                    logoDark=${theme.config?.brand?.logo_dark ?: (theme.config?.brand?.logo ?: site.logo)},
+                    logoHeight=${theme.config?.brand?.logo_height ?: 36}">
+          <th:block th:if="${not #strings.isEmpty(logoLight)}">
+            <img class="brand__img brand__img--light"
+                 th:src="${logoLight}"
+                 th:alt="${site.title}"
+                 th:style="|height:${logoHeight}px|" />
+            <img class="brand__img brand__img--dark"
+                 th:src="${logoDark}"
+                 th:alt="${site.title}"
+                 th:style="|height:${logoHeight}px|" />
+          </th:block>
+          <th:block th:if="${#strings.isEmpty(logoLight)}">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="34" height="34">
+                <rect x="1" y="1" width="38" height="38" rx="11" fill="#0A5CFF" />
+                <path d="M12 11.5h5.4v12.6h10.9v4.4H12z" fill="#FFFFFF" />
+                <circle cx="27.4" cy="12.8" r="2.9" fill="#69D2FF" />
+              </svg>
+            </span>
+            <span class="brand__text">
+              <strong th:text="${theme.config?.brand?.company_short ?: site.title}">老恩集团</strong>
+              <small th:text="${theme.config?.brand?.company_en ?: 'LAOEN TECHNOLOGY GROUP'}">LAOEN TECHNOLOGY GROUP</small>
+            </span>
+          </th:block>
+        </a>
+        <p class="footer__slogan" th:text="${theme.config?.brand?.slogan ?: '以数字技术，驱动产业向新'}">以数字技术，驱动产业向新</p>
+        <p class="footer__wechat" th:if="${not #strings.isEmpty(theme.config?.footer?.wechat)}">
+          <span th:text="#{footer.wechat}">微信公众号：</span><span th:text="${theme.config?.footer.wechat}">老恩科技集团</span>
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4 th:text="#{footer.products}">产品与服务</h4>
+        <ul>
+          <th:block th:if="${not #lists.isEmpty(theme.config?.home?.business)}">
+            <li th:each="item, stat : ${theme.config?.home.business}" th:if="${stat.index lt 4}">
+              <a th:href="@{/products}" th:text="${item.title}">工业智能</a>
+            </li>
+          </th:block>
+          <li th:if="${#lists.isEmpty(theme.config?.home?.business)}"><a th:href="@{/products}">工业智能</a></li>
+          <li><a th:href="@{/products}" th:text="#{footer.allProducts}">全部产品</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 th:text="#{footer.links}">集团链接</h4>
+        <ul>
+          <li><a th:href="@{/about}" th:text="#{nav.about}">关于我们</a></li>
+          <li><a th:href="@{${site.routes.archivesUri}}" th:text="#{nav.news}">新闻资讯</a></li>
+          <li><a th:href="@{${site.routes.categoriesUri}}" th:text="#{categories.title}">内容分类</a></li>
+          <li><a th:href="@{/contact}" th:text="#{nav.contact}">联系我们</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__contact">
+        <h4 th:text="#{footer.contact}">联系方式</h4>
+        <ul>
+          <li th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}">
+            <span class="footer__label" th:text="#{footer.phone}">电话</span>
+            <a th:href="|tel:${theme.config?.contact.phone}|" th:text="${theme.config?.contact.phone}">0515-8888 8888</a>
+          </li>
+          <li th:if="${not #strings.isEmpty(theme.config?.contact?.email)}">
+            <span class="footer__label" th:text="#{footer.email}">邮箱</span>
+            <a th:href="|mailto:${theme.config?.contact.email}|" th:text="${theme.config?.contact.email}">business@laoen.group</a>
+          </li>
+          <li th:if="${not #strings.isEmpty(theme.config?.contact?.address)}">
+            <span class="footer__label" th:text="#{footer.address}">地址</span>
+            <span th:text="${theme.config?.contact.address}">江苏省盐城市盐南高新区老恩科技园 1 号楼</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright" th:text="${theme.config?.footer?.copyright ?: '© 2026 盐城老恩科技集团股份有限公司 版权所有'}">© 2026 盐城老恩科技集团股份有限公司 版权所有</p>
+      <div class="footer__records">
+        <a th:if="${not #strings.isEmpty(theme.config?.footer?.icp)}"
+           href="https://beian.miit.gov.cn/"
+           target="_blank"
+           rel="noopener noreferrer"
+           th:text="${theme.config?.footer.icp}">苏ICP备XXXXXXXX号-1</a>
+        <a th:if="${not #strings.isEmpty(theme.config?.footer?.police)}"
+           href="https://beian.mps.gov.cn/"
+           target="_blank"
+           rel="noopener noreferrer"
+           th:text="${theme.config?.footer.police}">苏公网安备 XXXXXXXXXXXXXX 号</a>
+        <span th:text="#{footer.softwareCopyright}">软件著作权归盐城老恩科技集团股份有限公司所有</span>
+      </div>
+    </div>
+  </div>
+</footer>

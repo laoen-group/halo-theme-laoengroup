@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{error404.title} + ' - ' + ${site.title}">页面不存在</title>
+  <meta name="robots" content="noindex" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="error-page">
+    <div class="container">
+      <div class="error-page__code">404</div>
+      <h1 th:text="#{error404.heading}">抱歉，您访问的页面不存在</h1>
+      <p th:text="#{error404.message}">页面可能已被移动、删除，或者链接地址有误。您可以返回首页，或浏览我们的产品与资讯内容。</p>
+      <div class="error-page__actions">
+        <a class="btn btn--primary" th:href="@{/}" th:text="#{error404.home}">返回首页</a>
+        <a class="btn btn--ghost" th:href="@{/products}" th:text="#{error404.products}">浏览产品服务</a>
+      </div>
+    </div>
+  </section>
+</th:block>
+</html>

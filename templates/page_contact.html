@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{pageContact.title} + ' - ' + ${site.title}">联系我们</title>
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{pageContact.title}">联系我们</span>
+        </nav>
+        <h1 th:text="${singlePage.spec.title ?: #messages.msg('pageContact.title')}">联系我们</h1>
+        <p class="page-hero__desc">
+          无论是产品咨询、方案沟通还是合作洽谈，欢迎随时与我们联系。老恩集团期待与您共创产业新价值。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="contact-layout">
+        <div>
+          <div class="contact-cards">
+            <div class="contact-card" th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                </svg>
+              </span>
+              <div>
+                <small th:text="#{common.hotline}">服务热线</small>
+                <a th:href="|tel:${theme.config?.contact.phone}|" th:text="${theme.config?.contact.phone}">0515-8888 8888</a>
+              </div>
+            </div>
+            <div class="contact-card" th:if="${not #strings.isEmpty(theme.config?.contact?.email)}">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <div>
+                <small>商务邮箱</small>
+                <a th:href="|mailto:${theme.config?.contact.email}|" th:text="${theme.config?.contact.email}">business@laoen.group</a>
+              </div>
+            </div>
+            <div class="contact-card" th:if="${not #strings.isEmpty(theme.config?.contact?.address)}">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <div>
+                <small>集团地址</small>
+                <strong th:text="${theme.config?.contact.address}">江苏省盐城市盐南高新区老恩科技园 1 号楼</strong>
+              </div>
+            </div>
+            <div class="contact-card" th:if="${not #strings.isEmpty(theme.config?.contact?.work_time)}">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.5 2" />
+                </svg>
+              </span>
+              <div>
+                <small>工作时间</small>
+                <strong th:text="${theme.config?.contact.work_time}">周一至周五 09:00 - 18:00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate
+              th:attr="data-action=${theme.config?.contact?.form_action ?: ''},data-email=${theme.config?.contact?.email ?: ''}">
+          <h2>在线留言</h2>
+          <p class="contact-form__desc">填写以下信息，我们将在 1 个工作日内与您联系。</p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contactName">姓名 <em>*</em></label>
+              <input id="contactName" name="name" type="text" placeholder="请输入您的姓名" required />
+            </div>
+            <div class="form-field">
+              <label for="contactCompany">公司</label>
+              <input id="contactCompany" name="company" type="text" placeholder="请输入公司名称" />
+            </div>
+            <div class="form-field">
+              <label for="contactPhone">电话 <em>*</em></label>
+              <input id="contactPhone" name="phone" type="tel" placeholder="请输入联系电话" required />
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">邮箱</label>
+              <input id="contactEmail" name="email" type="email" placeholder="请输入邮箱地址" />
+            </div>
+            <div class="form-field form-field--full">
+              <label for="contactMessage">留言内容 <em>*</em></label>
+              <textarea id="contactMessage" name="message" placeholder="请简要描述您的业务场景与需求" required></textarea>
+            </div>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="contactWebsite">请勿填写</label>
+            <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">提交留言</button>
+            <span class="form-status" data-form-status>我们承诺保护您的个人信息</span>
+          </div>
+          <p class="form-field__hint" th:if="${#strings.isEmpty(theme.config?.contact?.form_action)}">
+            当前未配置留言接收接口，提交后将通过邮件客户端发送至商务邮箱。
+          </p>
+        </form>
+      </div>
+
+      <div class="prose" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}"
+           th:utext="${singlePage.content.content}"></div>
+
+      <div class="map-embed" th:if="${not #strings.isEmpty(theme.config?.contact?.map_url)}">
+        <iframe th:src="${theme.config?.contact.map_url}" title="集团地址地图" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <span class="section-heading__eyebrow">CONTACT US</span>
+          <h2>每一次交流，都可能是新的开始</h2>
+          <p>我们重视每一位客户的诉求，并将安排专业的顾问团队与您对接。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" th:href="@{/products}">查看产品服务</a>
+          <a class="cta__phone" th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}"
+             th:href="|tel:${theme.config?.contact.phone}|">
+            <small th:text="#{common.hotline}">服务热线</small>
+            <strong th:text="${theme.config?.contact.phone}">0515-8888 8888</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</th:block>
+</html>

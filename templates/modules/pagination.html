@@ -1,0 +1,35 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<nav class="pagination" th:fragment="pagination(result)"
+     th:if="${result != null and result.totalPages != null and result.totalPages > 1}"
+     th:aria-label="#{pagination.label}" aria-label="分页导航">
+  <a class="pagination__btn pagination__btn--prev"
+     th:if="${result.hasPrevious()}"
+     th:href="@{${result.prevUrl}}"
+     rel="prev"
+     th:aria-label="#{pagination.previous}" aria-label="上一页">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+    <span th:text="#{pagination.previous}">上一页</span>
+  </a>
+  <span class="pagination__info">
+    <span th:text="#{pagination.pagePrefix}">第</span>
+    <em th:text="${result.page}">1</em>
+    <span>/</span>
+    <span th:text="${result.totalPages}">1</span>
+    <span th:text="#{pagination.pageSuffix}">页</span>
+  </span>
+  <a class="pagination__btn pagination__btn--next"
+     th:if="${result.hasNext()}"
+     th:href="@{${result.nextUrl}}"
+     rel="next"
+     th:aria-label="#{pagination.next}" aria-label="下一页">
+    <span th:text="#{pagination.next}">下一页</span>
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  </a>
+</nav>

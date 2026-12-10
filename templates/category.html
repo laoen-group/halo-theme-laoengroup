@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="|${category.spec.displayName} - ${site.title}|">分类归档</title>
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <a th:href="@{${site.routes.categoriesUri}}" th:text="#{categories.title}">内容分类</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="${category.spec.displayName}">分类名称</span>
+        </nav>
+        <h1 th:text="${category.spec.displayName}">分类名称</h1>
+        <p class="page-hero__desc"
+           th:if="${not #strings.isEmpty(category.spec.description)}"
+           th:text="${category.spec.description}">分类描述</p>
+        <div class="page-hero__meta">
+          <span th:text="${#messages.msg('category.count', category.postCount)}">共 0 篇文章</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="post-grid" th:if="${posts != null and not #lists.isEmpty(posts.items)}">
+        <th:block th:each="post : ${posts.items}">
+          <th:block th:replace="~{modules/post-card :: card(post=${post})}"></th:block>
+        </th:block>
+      </div>
+      <div class="empty-state" th:if="${posts == null or #lists.isEmpty(posts.items)}">
+        <p th:text="#{category.empty}">该分类下暂无文章。</p>
+      </div>
+      <th:block th:replace="~{modules/pagination :: pagination(result=${posts})}"></th:block>
+    </div>
+  </div>
+</th:block>
+</html>

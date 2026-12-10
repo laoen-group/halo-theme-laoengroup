@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{categories.title} + ' - ' + ${site.title}">内容分类</title>
+  <meta name="description" th:content="${#messages.msg('categories.meta', site.title)}" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{categories.title}">内容分类</span>
+        </nav>
+        <h1 th:text="#{categories.title}">内容分类</h1>
+        <p class="page-hero__desc" th:text="#{categories.desc}">按业务领域浏览老恩集团的新闻、观点与实践案例。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="term-grid" th:if="${categories != null and not #lists.isEmpty(categories)}">
+        <div class="term-card" th:each="category : ${categories}">
+          <div>
+            <a th:href="@{${category.status.permalink}}">
+              <strong th:text="${category.spec.displayName}">集团动态</strong>
+            </a>
+            <div class="term-children" th:if="${not #lists.isEmpty(category.children)}">
+              <a th:each="child : ${category.children}"
+                 th:href="@{${child.status.permalink}}"
+                 th:text="${child.spec.displayName}">子分类</a>
+            </div>
+          </div>
+          <span th:text="${#messages.msg('categories.count', category.postCount)}">0 篇</span>
+        </div>
+      </div>
+      <div class="empty-state" th:if="${categories == null or #lists.isEmpty(categories)}">
+        <p th:text="#{categories.empty}">暂无内容分类。</p>
+      </div>
+    </div>
+  </div>
+</th:block>
+</html>

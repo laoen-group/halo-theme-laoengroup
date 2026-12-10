@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{error.title} + ' - ' + ${site.title}">服务异常</title>
+  <meta name="robots" content="noindex" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="error-page">
+    <div class="container">
+      <div class="error-page__code" th:text="${error != null and error.status != null ? error.status : 500}">500</div>
+      <h1 th:text="${error != null and not #strings.isEmpty(error.title) ? error.title : #messages.msg('error.heading')}">服务暂时不可用</h1>
+      <p th:text="${error != null and not #strings.isEmpty(error.detail) ? error.detail : #messages.msg('error.message')}">
+        页面加载过程中出现异常，请稍后重试。
+      </p>
+      <div class="error-page__actions">
+        <a class="btn btn--primary" th:href="@{/}" th:text="#{error.home}">返回首页</a>
+        <a class="btn btn--ghost" th:href="@{${site.routes.archivesUri}}" th:text="#{error.news}">浏览新闻资讯</a>
+      </div>
+    </div>
+  </section>
+</th:block>
+</html>

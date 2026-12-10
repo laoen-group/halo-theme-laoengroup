@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="|${author.spec?.displayName ?: #messages.msg('author.fallback')} - ${site.title}|">作者归档</title>
+  <meta name="description" th:content="${author.spec?.bio ?: site.seo?.description}" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{author.label}">作者</span>
+        </nav>
+        <div class="author-card">
+          <img th:if="${not #strings.isEmpty(author.spec?.avatar)}" th:src="${author.spec?.avatar}" th:alt="${author.spec?.displayName}" />
+          <span class="author-card__avatar" th:unless="${not #strings.isEmpty(author.spec?.avatar)}"
+                th:text="${#strings.isEmpty(author.spec?.displayName) ? #messages.msg('author.avatarFallback') : #strings.substring(author.spec.displayName, 0, 1)}">老</span>
+          <div>
+            <h1 th:text="${author.spec?.displayName ?: #messages.msg('author.fallback')}">作者名称</h1>
+            <p th:if="${not #strings.isEmpty(author.spec?.bio)}" th:text="${author.spec?.bio}">作者简介</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="post-grid" th:if="${posts != null and not #lists.isEmpty(posts.items)}">
+        <th:block th:each="post : ${posts.items}">
+          <th:block th:replace="~{modules/post-card :: card(post=${post})}"></th:block>
+        </th:block>
+      </div>
+      <div class="empty-state" th:if="${posts == null or #lists.isEmpty(posts.items)}">
+        <p th:text="#{author.empty}">该作者暂无文章。</p>
+      </div>
+      <th:block th:replace="~{modules/pagination :: pagination(result=${posts})}"></th:block>
+    </div>
+  </div>
+</th:block>
+</html>

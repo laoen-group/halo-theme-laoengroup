@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{archives.title} + ' - ' + ${site.title}">新闻资讯</title>
+  <meta name="description" th:content="${theme.config?.news?.section_desc ?: site.seo?.description}" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{archives.title}">新闻资讯</span>
+        </nav>
+        <h1 th:text="${theme.config?.news?.section_title ?: '新闻与洞察'}">新闻与洞察</h1>
+        <p class="page-hero__desc"
+           th:text="${theme.config?.news?.section_desc ?: '关注老恩集团的最新动态，洞察产业数字化的趋势与实践。'}">关注老恩集团的最新动态。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="archive-list" th:if="${archives != null and not #lists.isEmpty(archives.items)}">
+        <section class="archive-year" th:each="archive : ${archives.items}">
+          <h2 class="archive-year__title">
+            <span th:text="${archive.year}">2026</span>
+            <small th:text="#{archives.yearArchive}">年度归档</small>
+          </h2>
+          <div class="archive-month" th:each="month : ${archive.months}">
+            <p class="archive-month__title" th:text="${#messages.msg('archives.month', month.month)}">08 月</p>
+            <div class="archive-item" th:each="post : ${month.posts}">
+              <time th:if="${post.spec != null and post.spec.publishTime != null}" th:text="${#temporals.format(post.spec.publishTime, 'MM-dd')}">12-08</time>
+              <a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a>
+              <span th:if="${not #lists.isEmpty(post.categories)}"
+                    class="archive-item__cat"
+                    th:text="${post.categories[0].spec.displayName}">集团动态</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="empty-state" th:if="${archives == null or #lists.isEmpty(archives.items)}">
+        <p th:text="#{archives.empty}">暂无已发布的文章。</p>
+      </div>
+
+      <th:block th:replace="~{modules/pagination :: pagination(result=${archives})}"></th:block>
+    </div>
+  </div>
+</th:block>
+</html>

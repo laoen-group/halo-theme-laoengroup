@@ -1,0 +1,15 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<section class="post-comments" id="comments" th:fragment="comments(post, kind)"
+         th:if="${haloCommentEnabled}">
+  <div class="section-heading section-heading--compact">
+    <span class="section-heading__eyebrow">DISCUSSION</span>
+    <h2 th:text="#{comment.title}">评论与交流</h2>
+  </div>
+  <halo:comment
+      group="content.halo.run"
+      th:kind="${kind}"
+      th:name="${post.metadata != null ? post.metadata.name : ''}" />
+</section>

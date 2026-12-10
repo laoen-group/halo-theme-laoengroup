@@ -1,0 +1,39 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<article class="post-card" th:fragment="card(post)">
+  <a class="post-card__cover"
+     th:if="${post != null and post.status != null and not #strings.isEmpty(post.status.permalink)}"
+     th:href="@{${post.status.permalink}}"
+     th:aria-label="${post.spec != null and post.spec.title != null ? post.spec.title : '文章'}">
+    <img th:if="${post.spec != null and not #strings.isEmpty(post.spec.cover)}"
+         th:src="${post.spec.cover}"
+         th:alt="${post.spec.title}"
+         loading="lazy" />
+    <span class="post-card__cover-fallback"
+          th:unless="${post.spec != null and not #strings.isEmpty(post.spec.cover)}"
+          th:text="${post.spec != null and not #strings.isEmpty(post.spec.title) ? #strings.substring(post.spec.title, 0, 1) : '老'}">老</span>
+    <span class="post-card__cover-glow" aria-hidden="true"></span>
+  </a>
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      <span class="post-card__cat"
+            th:if="${not #lists.isEmpty(post.categories) and post.categories[0] != null and post.categories[0].spec != null}"
+            th:text="${post.categories[0].spec.displayName}">集团动态</span>
+      <time th:if="${post.spec != null and post.spec.publishTime != null}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}">2026-12-08</time>
+    </div>
+    <h3 class="post-card__title">
+      <a th:if="${post.status != null and not #strings.isEmpty(post.status.permalink)}"
+         th:href="@{${post.status.permalink}}"
+         th:text="${post.spec != null and post.spec.title != null ? post.spec.title : '文章标题'}">文章标题</a>
+    </h3>
+    <p class="post-card__excerpt" th:if="${post.status != null and post.status.excerpt != null}" th:text="${post.status.excerpt}">文章摘要内容。</p>
+    <span class="post-card__more">
+      <span th:text="#{common.readMore}">阅读全文</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+</article>

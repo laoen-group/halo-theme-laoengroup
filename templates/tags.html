@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{tags.title} + ' - ' + ${site.title}">标签集合</title>
+  <meta name="description" th:content="${#messages.msg('tags.meta', site.title)}" />
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{tags.title}">标签集合</span>
+        </nav>
+        <h1 th:text="#{tags.title}">标签集合</h1>
+        <p class="page-hero__desc" th:text="#{tags.desc}">通过标签快速发现您关注的主题与内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="tag-cloud" th:if="${tags != null and not #lists.isEmpty(tags)}">
+        <a th:each="tag : ${tags}" th:href="@{${tag.status.permalink}}">
+          <i th:style="|background:${#strings.isEmpty(tag.spec.color) ? 'var(--brand)' : tag.spec.color}|"></i>
+          <span th:text="${tag.spec.displayName}">标签</span>
+          <small th:text="${tag.postCount}">0</small>
+        </a>
+      </div>
+      <div class="empty-state" th:if="${tags == null or #lists.isEmpty(tags)}">
+        <p th:text="#{tags.empty}">暂无内容标签。</p>
+      </div>
+    </div>
+  </div>
+</th:block>
+</html>

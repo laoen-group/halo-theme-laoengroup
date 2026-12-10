@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="|${post.spec.title} - ${site.title}|">文章详情</title>
+  <link rel="canonical" th:href="@{${site.url + post.status.permalink}}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" th:content="${post.spec.title}" />
+  <meta property="og:url" th:content="${site.url + post.status.permalink}" />
+  <meta property="og:description"
+        th:content="${post.status != null and not #strings.isEmpty(post.status.excerpt) ? post.status.excerpt : (site.seo != null and site.seo.description != null ? site.seo.description : '')}" />
+  <meta property="og:image"
+        th:if="${(post.spec != null and not #strings.isEmpty(post.spec.cover)) or not #strings.isEmpty(site.logo)}"
+        th:content="${site.url + (post.spec != null and not #strings.isEmpty(post.spec.cover) ? post.spec.cover : site.logo)}" />
+  <meta property="article:published_time"
+        th:if="${post.spec != null and post.spec.publishTime != null}"
+        th:content="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd HH:mm')}" />
+</th:block>
+<th:block th:fragment="content">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <a th:href="@{${site.routes.archivesUri}}" th:text="#{post.news}">新闻资讯</a>
+          <th:block th:if="${not #lists.isEmpty(post.categories)}">
+            <th:block th:with="firstCat=${post.categories[0]}">
+              <span class="breadcrumb__sep">/</span>
+              <a th:if="${firstCat != null and firstCat.status != null and not #strings.isEmpty(firstCat.status.permalink)}"
+                 th:href="@{${firstCat.status.permalink}}"
+                 th:text="${firstCat.spec != null and firstCat.spec.displayName != null ? firstCat.spec.displayName : #messages.msg('post.categoryFallback')}">集团动态</a>
+            </th:block>
+          </th:block>
+        </nav>
+        <h1 th:text="${post.spec.title}">文章标题</h1>
+        <div class="page-hero__meta">
+          <span th:if="${post.spec != null and post.spec.publishTime != null}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" />
+            </svg>
+            <time th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}">2026-12-08</time>
+          </span>
+          <span th:if="${post.owner != null}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span th:text="${post.owner.displayName ?: post.owner.name}">老恩集团</span>
+          </span>
+          <span data-reading-time th:text="${#messages.msg('post.readingTime', 1)}">约 1 分钟阅读</span>
+          <span th:if="${post.status != null and post.status.commentsCount != null and post.status.commentsCount > 0}" th:text="${#messages.msg('post.commentsCount', post.status.commentsCount)}">0 条评论</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="post-page">
+    <div class="container">
+      <div class="post-layout">
+        <article class="post-article">
+          <div class="post-header__cover" th:if="${post.spec != null and not #strings.isEmpty(post.spec.cover)}">
+            <img th:src="${post.spec.cover}" th:alt="${post.spec.title}" />
+          </div>
+
+          <div class="prose" th:utext="${post.content != null and not #strings.isEmpty(post.content.content) ? post.content.content : ''}">
+            文章正文内容
+          </div>
+
+          <div class="post-tags" th:if="${not #lists.isEmpty(post.tags)}">
+            <a th:each="tag : ${post.tags}"
+               th:if="${tag != null and tag.status != null and not #strings.isEmpty(tag.status.permalink)}"
+               th:href="@{${tag.status.permalink}}"
+               th:text="${tag.spec != null and not #strings.isEmpty(tag.spec.displayName) ? '#' + tag.spec.displayName : '#标签'}"># 标签</a>
+          </div>
+
+          <div class="post-actions">
+            <button class="btn btn--ghost btn--sm" type="button" data-copy-link data-label="复制链接" th:data-label="#{post.copyLink}">
+              <span th:text="#{post.copyLink}">复制链接</span>
+            </button>
+            <button class="btn btn--ghost btn--sm" type="button" data-share>
+              <span th:text="#{post.share}">分享文章</span>
+            </button>
+            <a class="btn btn--ghost btn--sm" th:href="@{${site.routes.archivesUri}}" th:text="#{post.backToList}">返回资讯列表</a>
+          </div>
+
+          <th:block th:if="${post.metadata != null}">
+            <div class="post-nav" th:with="postCursor=${postFinder.cursor(post.metadata.name)}">
+              <a class="post-nav__item"
+                 th:if="${postCursor != null and postCursor.hasPrevious() and postCursor.previous != null and postCursor.previous.status != null and not #strings.isEmpty(postCursor.previous.status.permalink)}"
+                 th:href="@{${postCursor.previous.status.permalink}}">
+                <span class="post-nav__label" th:text="#{post.previous}">上一篇</span>
+                <span class="post-nav__title" th:text="${postCursor.previous.spec != null ? postCursor.previous.spec.title : ''}">上一篇标题</span>
+              </a>
+              <a class="post-nav__item post-nav__item--next"
+                 th:if="${postCursor != null and postCursor.hasNext() and postCursor.next != null and postCursor.next.status != null and not #strings.isEmpty(postCursor.next.status.permalink)}"
+                 th:href="@{${postCursor.next.status.permalink}}">
+                <span class="post-nav__label" th:text="#{post.next}">下一篇</span>
+                <span class="post-nav__title" th:text="${postCursor.next.spec != null ? postCursor.next.spec.title : ''}">下一篇标题</span>
+              </a>
+            </div>
+          </th:block>
+
+          <th:block th:replace="~{modules/comment :: comments(post=${post}, kind='Post')}"></th:block>
+        </article>
+
+        <aside class="post-aside">
+          <div class="toc">
+            <p class="toc__title">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              <span th:text="#{post.toc}">文章目录</span>
+            </p>
+            <div data-toc></div>
+          </div>
+          <div class="aside-card">
+            <h3 th:text="#{post.ctaTitle}">与老恩一起，推进产业数字化</h3>
+            <p th:text="#{post.ctaDesc}">告诉我们您的业务场景，获取专属的方案建议与落地路径。</p>
+            <a class="btn btn--primary btn--sm" th:href="@{/contact}" th:text="#{post.ctaButton}">预约方案沟通</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="related-posts"
+           th:if="${not #lists.isEmpty(post.categories) and post.metadata != null}">
+        <th:block th:with="firstCatName=${post.categories[0] != null and post.categories[0].metadata != null ? post.categories[0].metadata.name : null}">
+          <div th:if="${firstCatName != null}" th:with="relatedPosts=${postFinder.listByCategory(1, 3, firstCatName)}">
+            <div class="section-heading section-heading--compact">
+              <span class="section-heading__eyebrow">RELATED</span>
+              <h2 th:text="#{post.related}">相关阅读</h2>
+            </div>
+            <div class="post-grid" th:if="${relatedPosts != null and not #lists.isEmpty(relatedPosts.items)}">
+              <th:block th:each="related : ${relatedPosts.items}">
+                <th:block th:if="${related != null and related.metadata != null and related.metadata.name != post.metadata.name}">
+                  <th:block th:replace="~{modules/post-card :: card(post=${related})}"></th:block>
+                </th:block>
+              </th:block>
+            </div>
+          </div>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</th:block>
+</html>

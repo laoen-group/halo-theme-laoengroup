@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{pageAbout.title} + ' - ' + ${site.title}">关于我们</title>
+</th:block>
+<th:block th:fragment="content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{pageAbout.title}">关于我们</span>
+        </nav>
+        <h1 th:text="${theme.config?.about?.hero_title ?: (singlePage.spec.title ?: #messages.msg('pageAbout.heroFallback'))}">关于老恩</h1>
+        <p class="page-hero__desc"
+           th:text="${theme.config?.about?.hero_desc ?: '我们相信，技术的价值在于解决真实的产业问题。'}">
+          我们相信，技术的价值在于解决真实的产业问题。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="page-sections">
+
+        <!-- 集团简介 -->
+        <section class="about-intro">
+          <div>
+            <div class="section-heading section-heading--left">
+              <span class="section-heading__eyebrow">ABOUT LAOEN</span>
+              <h2>与产业同行，做长期主义者</h2>
+            </div>
+            <div class="prose" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}"
+                 th:utext="${singlePage.content.content}">集团简介正文</div>
+            <div class="prose" th:if="${singlePage.content == null or #strings.isEmpty(singlePage.content.content)}">
+              <p>盐城老恩科技集团股份有限公司是一家面向产业数字化的科技企业集团，业务覆盖工业智能、数字平台、绿色能源、供应链服务与企业服务等领域。</p>
+              <p>我们以自主研发的平台产品与工程交付能力为基础，为制造企业、产业园区与政府机构提供从咨询规划到持续运营的全生命周期服务，帮助客户把数字化投入转化为可度量的经营成果。</p>
+            </div>
+          </div>
+          <div class="about-intro__visual" th:if="${theme.config?.home?.stats != null and not #lists.isEmpty(theme.config?.home.stats)}">
+            <div class="about-intro__panel" th:each="stat, s : ${theme.config?.home.stats}" th:if="${s.index lt 3}">
+              <strong th:text="|${stat.value}${stat.suffix}|">12 年</strong>
+              <span th:text="${stat.label}">产业数字化深耕</span>
+              <small th:text="${theme.config?.brand?.slogan ?: '以数字技术，驱动产业向新'}">以数字技术，驱动产业向新</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- 核心价值观 -->
+        <section th:if="${theme.config?.about?.values != null and not #lists.isEmpty(theme.config?.about.values)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">OUR VALUES</span>
+            <h2>我们坚持的价值观</h2>
+            <p>价值观不是墙上的标语，而是我们面对每一次选择时的判断标准。</p>
+          </div>
+          <div class="value-grid">
+            <div class="value-card" th:each="item, stat : ${theme.config?.about.values}">
+              <span th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+              <h3 th:text="${item.title}">客户价值</h3>
+              <p th:text="${item.desc}">以客户经营结果为出发点。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 发展历程 -->
+        <section th:if="${theme.config?.about?.milestones != null and not #lists.isEmpty(theme.config?.about.milestones)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">MILESTONES</span>
+            <h2>一步一个脚印</h2>
+            <p>从区域信息化服务商到产业数字化集团，我们始终围绕产业现场创造价值。</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline__item" th:each="item : ${theme.config?.about.milestones}">
+              <span class="timeline__year" th:text="${item.year}">2014</span>
+              <div class="timeline__content">
+                <h3 th:text="${item.title}">公司成立</h3>
+                <p th:text="${item.desc}">老恩科技在江苏盐城成立。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 荣誉资质 -->
+        <section th:if="${theme.config?.about?.honors != null and not #lists.isEmpty(theme.config?.about.honors)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">HONORS</span>
+            <h2>荣誉与资质</h2>
+            <p>持续的技术投入与规范经营，让我们获得了行业与客户的认可。</p>
+          </div>
+          <div class="honor-grid">
+            <div class="honor" th:each="item : ${theme.config?.about.honors}">
+              <span class="honor__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="5" />
+                  <path d="m8.5 13.5-1.2 6.2L12 17l4.7 2.7-1.2-6.2" />
+                </svg>
+              </span>
+              <div>
+                <strong th:text="${item.title}">国家高新技术企业</strong>
+                <small th:text="|${item.year} 年|">2025 年</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <span class="section-heading__eyebrow">WORK WITH US</span>
+          <h2>期待与您一起，创造产业新价值</h2>
+          <p>无论是数字化规划、平台建设还是持续运营，我们都愿意成为您可以信赖的伙伴。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" th:href="@{/contact}">联系我们</a>
+          <a class="cta__phone" th:if="${not #strings.isEmpty(theme.config?.contact?.phone)}"
+             th:href="|tel:${theme.config?.contact.phone}|">
+            <small th:text="#{common.hotline}">服务热线</small>
+            <strong th:text="${theme.config?.contact.phone}">0515-8888 8888</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</th:block>
+</html>

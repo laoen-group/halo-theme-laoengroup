@@ -1,0 +1,91 @@
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+-->
+<header class="site-header" th:fragment="header" id="siteHeader">
+  <div class="site-header__inner container">
+    <a class="brand" th:href="@{/}" th:aria-label="${site.title}"
+       th:with="logoLight=${theme.config?.brand?.logo ?: site.logo},
+                logoDark=${theme.config?.brand?.logo_dark ?: (theme.config?.brand?.logo ?: site.logo)},
+                logoHeight=${theme.config?.brand?.logo_height ?: 36}">
+      <th:block th:if="${not #strings.isEmpty(logoLight)}">
+        <img class="brand__img brand__img--light"
+             th:src="${logoLight}"
+             th:alt="${site.title}"
+             th:style="|height:${logoHeight}px|" />
+        <img class="brand__img brand__img--dark"
+             th:src="${logoDark}"
+             th:alt="${site.title}"
+             th:style="|height:${logoHeight}px|" />
+      </th:block>
+      <th:block th:if="${#strings.isEmpty(logoLight)}">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" role="img">
+            <defs>
+              <linearGradient id="laoenBrandGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#0A7CFF" />
+                <stop offset="1" stop-color="#003CAB" />
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#laoenBrandGradient)" />
+            <path d="M12 11.5h5.4v12.6h10.9v4.4H12z" fill="#FFFFFF" />
+            <circle cx="27.4" cy="12.8" r="2.9" fill="#69D2FF" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong th:text="${theme.config?.brand?.company_short ?: site.title}">老恩集团</strong>
+          <small th:text="${theme.config?.brand?.company_en ?: 'LAOEN TECHNOLOGY GROUP'}">LAOEN TECHNOLOGY GROUP</small>
+        </span>
+      </th:block>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="主导航" th:aria-label="#{nav.label}">
+      <th:block th:with="primaryMenu=${menuFinder.getPrimary()}">
+        <th:block th:if="${primaryMenu != null and not #lists.isEmpty(primaryMenu.menuItems)}">
+          <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${primaryMenu.menuItems}, isSub=false)}"></th:block>
+        </th:block>
+        <ul class="site-nav__list" th:unless="${primaryMenu != null and not #lists.isEmpty(primaryMenu.menuItems)}">
+          <li class="site-nav__item"><a class="site-nav__link" th:href="@{/}" th:text="#{nav.home}">首页</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" th:href="@{/products}" th:text="#{nav.products}">产品服务</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" th:href="@{${site.routes.archivesUri}}" th:text="#{nav.news}">新闻资讯</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" th:href="@{/about}" th:text="#{nav.about}">关于我们</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" th:href="@{/contact}" th:text="#{nav.contact}">联系我们</a></li>
+        </ul>
+      </th:block>
+    </nav>
+
+    <div class="site-actions">
+      <button class="icon-btn"
+              type="button"
+              data-search-open
+              th:if="${pluginFinder != null and pluginFinder.available('PluginSearchWidget')}"
+              th:aria-label="#{common.search}" aria-label="站内搜索"
+              th:title="#{common.searchTitle}" title="站内搜索（Ctrl / ⌘ + K）">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.4-3.4" />
+        </svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle th:aria-label="#{common.toggleTheme}" aria-label="切换深色模式" th:title="#{common.toggleTheme}" title="切换深色模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+        </svg>
+      </button>
+      <a class="btn btn--primary btn--sm site-actions__cta" th:href="@{/contact}">
+        <span th:text="#{nav.contact}">联系我们</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle th:aria-label="#{common.openNav}" aria-label="展开导航" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
