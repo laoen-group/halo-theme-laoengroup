@@ -383,14 +383,17 @@ p {
   align-items: center;
   gap: 28px;
   height: var(--header-height);
+  min-width: 0; /* 允许 flex 子元素收缩，防止 brand 撑爆 header */
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  flex-shrink: 0;
+  flex-shrink: 1;       /* 允许收缩，配合 max-width 限宽 */
   min-width: 0;
+  max-width: 50%;       /* 最多占 header 一半，给 nav 和 actions 留空间 */
+  overflow: hidden;     /* 内部任何溢出都被裁掉 */
   text-decoration: none;
 }
 
@@ -408,20 +411,19 @@ p {
   display: block;
 }
 
-/* Logo 图片：按长宽比自适应，高度受 --brand-logo-height 控制
-   硬上限 48px：header-height 为 72px，预留上下各 12px 安全间距，
-   防止用户在设置里填入过大值导致 header 被撑爆 */
+/* Logo 图片：不写死 width/height，让浏览器在 max-width / max-height
+   双重约束下自动等比缩放，遇到超宽或超高的 logo 都不会变形或撑爆。
+   硬上限 48px：header-height 为 72px，预留上下各 12px 安全间距 */
 .brand__img {
   display: block;
   width: auto;
-  height: min(var(--brand-logo-height, 36px), 48px);
-  max-width: 220px;
+  height: auto;
+  max-width: min(220px, 100%);
   max-height: min(var(--brand-logo-height, 36px), 48px);
   object-fit: contain;
   object-position: left center;
   flex-shrink: 0;
-  /* 保证图片本身不被 flex 压缩，宽度按比例扩展 */
-  flex: 0 0 auto;
+  flex: 0 1 auto;       /* 允许在 flex 中按内容缩放 */
 }
 
 .brand__img--dark {
@@ -3577,7 +3579,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   }
 
   .brand__img {
-    max-width: 160px;
+    max-width: min(160px, 100%);
     /* 移动端高度封顶，避免用户设置过大 logo_height 撑爆 header */
     max-height: min(var(--brand-logo-height, 36px), 32px);
     height: auto;
