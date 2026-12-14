@@ -7,33 +7,40 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand brand--footer" th:href="@{/}"
-           th:with="logoLight=${theme.config?.brand?.logo ?: site.logo},
-                    logoDark=${theme.config?.brand?.logo_dark},
-                    hasLogoLight=${not #strings.isEmpty(theme.config?.brand?.logo ?: site.logo)},
-                    hasLogoDark=${not #strings.isEmpty(theme.config?.brand?.logo_dark)},
+           th:with="customLogo=${theme.config?.brand?.logo},
+                    customDark=${theme.config?.brand?.logo_dark},
+                    hasCustomLogo=${not #strings.isEmpty(customLogo)},
+                    hasCustomDark=${not #strings.isEmpty(customDark)},
+                    hasSiteLogo=${not #strings.isEmpty(site.logo)},
+                    useBuiltin=${!hasCustomLogo and !hasSiteLogo},
+                    logoLight=${hasCustomLogo ? customLogo : site.logo},
                     logoHeight=${theme.config?.brand?.logo_height ?: 36},
                     showText=${theme.config?.brand?.show_text == null ? true : theme.config?.brand?.show_text}"
            th:style="|--brand-logo-height:${logoHeight}px|">
-          <img th:if="${hasLogoLight}"
+          <th:block th:if="${useBuiltin}">
+            <img class="brand__img brand__img--light"
+                 th:src="@{/assets/images/logo-default.svg}"
+                 th:alt="${site.title}"
+                 decoding="async" />
+            <img class="brand__img brand__img--dark"
+                 th:src="@{/assets/images/logo-default-dark.svg}"
+                 th:alt="${site.title}"
+                 decoding="async"
+                 aria-hidden="true" />
+          </th:block>
+          <img th:if="${!useBuiltin}"
                class="brand__img"
-               th:classappend="${hasLogoDark} ? ' brand__img--light' : ''"
+               th:classappend="${hasCustomDark} ? ' brand__img--light' : ''"
                th:src="${logoLight}"
                th:alt="${site.title}"
                decoding="async" />
-          <img th:if="${hasLogoDark}"
+          <img th:if="${!useBuiltin and hasCustomDark}"
                class="brand__img brand__img--dark"
-               th:src="${logoDark}"
+               th:src="${customDark}"
                th:alt="${site.title}"
                decoding="async"
                aria-hidden="true" />
-          <span class="brand__mark" th:if="${!hasLogoLight}" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="34" height="34">
-              <rect x="1" y="1" width="38" height="38" rx="11" fill="#0A5CFF" />
-              <path d="M12 11.5h5.4v12.6h10.9v4.4H12z" fill="#FFFFFF" />
-              <circle cx="27.4" cy="12.8" r="2.9" fill="#69D2FF" />
-            </svg>
-          </span>
-          <span class="brand__text" th:if="${showText}">
+          <span class="brand__text" th:if="${!useBuiltin and showText}">
             <strong th:text="${theme.config?.brand?.company_short ?: site.title}">老恩集团</strong>
             <small th:text="${theme.config?.brand?.company_en ?: 'LAOEN TECHNOLOGY GROUP'}">LAOEN TECHNOLOGY GROUP</small>
           </span>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+  说明：主题内置默认 Logo，"LAOEN 老恩" 字标。
+        在主题设置中上传自定义 Logo 后会替换本文件。
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 560 100"
+     width="560"
+     height="100"
+     role="img"
+     aria-label="LAOEN 老恩">
+  <!-- LAOEN：粗体无衬线英文 -->
+  <text x="0"
+        y="78"
+        font-family="Poppins, Montserrat, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif"
+        font-size="86"
+        font-weight="800"
+        letter-spacing="2"
+        fill="#0B1220">LAOEN</text>
+  <!-- 老恩：粗体中文 -->
+  <text x="370"
+        y="78"
+        font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', 'Hiragino Sans GB', sans-serif"
+        font-size="86"
+        font-weight="700"
+        letter-spacing="4"
+        fill="#0B1220">老恩</text>
+</svg>
