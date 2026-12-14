@@ -45,29 +45,40 @@
           </div>
           <div class="member-grid">
             <article class="member-card" th:each="member, stat : ${theme.config?.team.members}">
-              <div class="member-card__avatar"
-                   th:classappend="${not #strings.isEmpty(member.avatar)} ? ' member-card__avatar--photo' : ' member-card__avatar--fallback'">
+
+              <!-- 头像（照片） -->
+              <div th:if="${member != null and not #strings.isEmpty(member.avatar)}"
+                   class="member-card__avatar member-card__avatar--photo">
                 <img class="member-card__avatar-img"
-                     th:if="${not #strings.isEmpty(member.avatar)}"
                      th:src="${member.avatar}"
-                     th:alt="${member.name}"
+                     th:alt="${member.name ?: ''}"
                      loading="lazy" />
-                <span class="member-card__avatar-placeholder"
-                      th:if="${#strings.isEmpty(member.avatar)}"
-                      th:text="${#strings.substring(member.name, 0, 1)}">董</span>
               </div>
+
+              <!-- 头像（姓名首字母占位） -->
+              <div th:if="${member != null and #strings.isEmpty(member.avatar)}"
+                   class="member-card__avatar member-card__avatar--fallback">
+                <span class="member-card__avatar-placeholder"
+                      th:text="${member.name != null and not #strings.isEmpty(member.name)
+                                ? #strings.substring(member.name, 0, 1)
+                                : '老'}">董</span>
+              </div>
+
               <div class="member-card__body">
-                <h3 class="member-card__name" th:text="${member.name}">董先生</h3>
-                <p class="member-card__title" th:text="${member.title}">董事长 / CEO</p>
-                <span class="member-card__dept" th:if="${not #strings.isEmpty(member.department)}"
+                <h3 class="member-card__name" th:text="${member?.name ?: ''}">董先生</h3>
+                <p class="member-card__title" th:text="${member?.title ?: ''}">董事长 / CEO</p>
+                <span class="member-card__dept"
+                      th:if="${member != null and not #strings.isEmpty(member.department)}"
                       th:text="${member.department}">集团办公室</span>
-                <p class="member-card__desc" th:if="${not #strings.isEmpty(member.desc)}"
+                <p class="member-card__desc"
+                   th:if="${member != null and not #strings.isEmpty(member.desc)}"
                    th:text="${member.desc}">集团创始人，拥有二十余年产业数字化经验。</p>
               </div>
             </article>
           </div>
         </section>
-        <div class="empty-state" th:if="${theme.config?.team?.members == null or #lists.isEmpty(theme.config?.team.members)}">
+        <div class="empty-state"
+             th:if="${theme.config?.team?.members == null or #lists.isEmpty(theme.config?.team.members)}">
           <p th:text="#{pageTeam.empty}">请先在主题设置中配置管理团队成员。</p>
         </div>
 
@@ -81,8 +92,8 @@
           <div class="value-grid">
             <div class="value-card" th:each="item, stat : ${theme.config?.team.values}">
               <span th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
-              <h3 th:text="${item.title}">客户价值</h3>
-              <p th:text="${item.desc}">以客户经营结果为出发点。</p>
+              <h3 th:text="${item?.title ?: ''}">客户价值</h3>
+              <p th:text="${item?.desc ?: ''}">以客户经营结果为出发点。</p>
             </div>
           </div>
         </section>
