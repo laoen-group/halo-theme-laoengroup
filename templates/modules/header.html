@@ -6,37 +6,45 @@
   <div class="site-header__inner container">
     <a class="brand" th:href="@{/}" th:aria-label="${site.title}"
        th:with="logoLight=${theme.config?.brand?.logo ?: site.logo},
-                logoDark=${theme.config?.brand?.logo_dark ?: (theme.config?.brand?.logo ?: site.logo)},
-                logoHeight=${theme.config?.brand?.logo_height ?: 36}">
-      <th:block th:if="${not #strings.isEmpty(logoLight)}">
-        <img class="brand__img brand__img--light"
-             th:src="${logoLight}"
-             th:alt="${site.title}"
-             th:style="|height:${logoHeight}px|" />
-        <img class="brand__img brand__img--dark"
-             th:src="${logoDark}"
-             th:alt="${site.title}"
-             th:style="|height:${logoHeight}px|" />
-      </th:block>
-      <th:block th:if="${#strings.isEmpty(logoLight)}">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="40" height="40" role="img">
-            <defs>
-              <linearGradient id="laoenBrandGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#0A7CFF" />
-                <stop offset="1" stop-color="#003CAB" />
-              </linearGradient>
-            </defs>
-            <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#laoenBrandGradient)" />
-            <path d="M12 11.5h5.4v12.6h10.9v4.4H12z" fill="#FFFFFF" />
-            <circle cx="27.4" cy="12.8" r="2.9" fill="#69D2FF" />
-          </svg>
-        </span>
-        <span class="brand__text">
-          <strong th:text="${theme.config?.brand?.company_short ?: site.title}">老恩集团</strong>
-          <small th:text="${theme.config?.brand?.company_en ?: 'LAOEN TECHNOLOGY GROUP'}">LAOEN TECHNOLOGY GROUP</small>
-        </span>
-      </th:block>
+                logoDark=${theme.config?.brand?.logo_dark},
+                hasLogoLight=${not #strings.isEmpty(theme.config?.brand?.logo ?: site.logo)},
+                hasLogoDark=${not #strings.isEmpty(theme.config?.brand?.logo_dark)},
+                logoHeight=${theme.config?.brand?.logo_height ?: 36},
+                showText=${theme.config?.brand?.show_text == null ? true : theme.config?.brand?.show_text}"
+       th:style="|--brand-logo-height:${logoHeight}px|">
+      <!-- Logo 图片（浅色）：有就渲染，没有则显示内置 SVG 图标 -->
+      <img th:if="${hasLogoLight}"
+           class="brand__img"
+           th:classappend="${hasLogoDark} ? ' brand__img--light' : ''"
+           th:src="${logoLight}"
+           th:alt="${site.title}"
+           decoding="async" />
+      <!-- Logo 图片（深色）：仅当用户上传了独立的深色 Logo 才渲染，避免与浅色重复加载 -->
+      <img th:if="${hasLogoDark}"
+           class="brand__img brand__img--dark"
+           th:src="${logoDark}"
+           th:alt="${site.title}"
+           decoding="async"
+           aria-hidden="true" />
+      <!-- 内置品牌图标：仅在完全没上传 Logo 图片时显示 -->
+      <span class="brand__mark" th:if="${!hasLogoLight}" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" role="img">
+          <defs>
+            <linearGradient id="laoenBrandGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0A7CFF" />
+              <stop offset="1" stop-color="#003CAB" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#laoenBrandGradient)" />
+          <path d="M12 11.5h5.4v12.6h10.9v4.4H12z" fill="#FFFFFF" />
+          <circle cx="27.4" cy="12.8" r="2.9" fill="#69D2FF" />
+        </svg>
+      </span>
+      <!-- 文字：始终根据开关显示，可与 Logo 图片或 SVG 图标共存 -->
+      <span class="brand__text" th:if="${showText}">
+        <strong th:text="${theme.config?.brand?.company_short ?: site.title}">老恩集团</strong>
+        <small th:text="${theme.config?.brand?.company_en ?: 'LAOEN TECHNOLOGY GROUP'}">LAOEN TECHNOLOGY GROUP</small>
+      </span>
     </a>
 
     <nav class="site-nav" id="siteNav" aria-label="主导航" th:aria-label="#{nav.label}">

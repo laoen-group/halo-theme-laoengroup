@@ -53,6 +53,11 @@ spec:
           label: Logo 显示高度（px）
           value: 36
           validation: "required|min:16|max:120"
+        - $formkit: checkbox
+          name: show_text
+          label: 在 Logo 旁显示品牌文字（中文名 + 英文名）
+          value: true
+          help: 关闭后只显示 Logo 图片或内置图标；建议 Logo 本身已包含文字时关闭
         - $formkit: text
           name: slogan
           label: 品牌主张

@@ -390,19 +390,36 @@ p {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  min-width: 0;
+  text-decoration: none;
 }
 
 .brand__mark {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   filter: drop-shadow(0 6px 14px rgba(0, 82, 217, 0.28));
 }
 
+.brand__mark svg {
+  width: var(--brand-logo-height, 36px);
+  height: var(--brand-logo-height, 36px);
+  display: block;
+}
+
+/* Logo 图片：按长宽比自适应，高度受 --brand-logo-height 控制 */
 .brand__img {
   display: block;
   width: auto;
+  height: var(--brand-logo-height, 36px);
   max-width: 220px;
-  max-height: 48px;
+  max-height: var(--brand-logo-height, 36px);
   object-fit: contain;
+  object-position: left center;
+  flex-shrink: 0;
+  /* 保证图片本身不被 flex 压缩，宽度按比例扩展 */
+  flex: 0 0 auto;
 }
 
 .brand__img--dark {
@@ -421,6 +438,9 @@ p {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
+  /* 文字过长时省略号，不挤爆 header */
+  overflow: hidden;
 }
 
 .brand__text strong {
@@ -428,6 +448,9 @@ p {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand__text small {
@@ -436,6 +459,9 @@ p {
   font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .site-nav {
@@ -3550,10 +3576,27 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
 
   .brand__img {
     max-width: 160px;
+    /* 移动端高度封顶，避免用户设置过大 logo_height 撑爆 header */
+    max-height: min(var(--brand-logo-height, 36px), 32px);
+    height: auto;
+  }
+
+  .brand__mark svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* 图片 + 文字同时存在时，文字整体限宽防止挤压汉堡按钮 */
+  .brand:has(.brand__img) .brand__text {
+    max-width: 140px;
   }
 
   .brand__text small {
     display: none;
+  }
+
+  .brand {
+    gap: 10px;
   }
 
   .section {
