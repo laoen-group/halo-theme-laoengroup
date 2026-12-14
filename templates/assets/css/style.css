@@ -2648,11 +2648,6 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   z-index: 1;
 }
 
-.member-card__desc::before {
-  content: "";
-  display: none;
-}
-
 /* 头像 + 姓名区更紧凑的组合 */
 .member-card > .member-card__avatar + .member-card__body {
   margin-top: -4px;
