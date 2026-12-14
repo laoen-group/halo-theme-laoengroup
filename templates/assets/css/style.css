@@ -2527,23 +2527,23 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--brand);
-  background: linear-gradient(135deg, var(--brand-soft), var(--brand-soft-2));
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
   flex-shrink: 0;
   overflow: hidden;
 }
 
 .member-card__avatar--fallback {
-  flex-shrink: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--brand);
+  background: linear-gradient(135deg, var(--brand-soft), var(--brand-soft-2));
 }
 
-.member-card__avatar.is-hidden {
-  display: none;
+.member-card__avatar--photo {
+  background: var(--bg-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .member-card__avatar-img {
@@ -2552,8 +2552,15 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
-  z-index: 1;
+  border-radius: 22px;
+  display: block;
+}
+
+.member-card__avatar-placeholder {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1;
 }
 
 .member-card__body {

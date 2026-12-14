@@ -45,14 +45,17 @@
           </div>
           <div class="member-grid">
             <article class="member-card" th:each="member, stat : ${theme.config?.team.members}">
-              <div class="member-card__avatar" th:classappend="'member-card__avatar--fallback' + (${not #strings.isEmpty(member.avatar)} ? ' is-hidden' : '')">
-                <span th:text="${#strings.substring(member.name, 0, 1)}">董</span>
+              <div class="member-card__avatar"
+                   th:classappend="${not #strings.isEmpty(member.avatar)} ? ' member-card__avatar--photo' : ' member-card__avatar--fallback'">
+                <img class="member-card__avatar-img"
+                     th:if="${not #strings.isEmpty(member.avatar)}"
+                     th:src="${member.avatar}"
+                     th:alt="${member.name}"
+                     loading="lazy" />
+                <span class="member-card__avatar-placeholder"
+                      th:if="${#strings.isEmpty(member.avatar)}"
+                      th:text="${#strings.substring(member.name, 0, 1)}">董</span>
               </div>
-              <img class="member-card__avatar-img"
-                   th:if="${not #strings.isEmpty(member.avatar)}"
-                   th:src="${member.avatar}"
-                   th:alt="${member.name}"
-                   loading="lazy" />
               <div class="member-card__body">
                 <h3 class="member-card__name" th:text="${member.name}">董先生</h3>
                 <p class="member-card__title" th:text="${member.title}">董事长 / CEO</p>

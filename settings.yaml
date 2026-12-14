@@ -527,8 +527,10 @@ spec:
               label: 所属部门（可选）
             - $formkit: attachment
               name: avatar
-              label: 头像照片（可选）
-              help: 建议尺寸 400×400，留空则显示首字母占位
+              label: 头像照片（可选，推荐上传）
+              help: 建议尺寸 400×400 的正方形人像照片，留空时自动显示姓名首字母占位
+              width: 6rem
+              aspectRatio: 1/1
               accepts:
                 - "image/png"
                 - "image/jpeg"
