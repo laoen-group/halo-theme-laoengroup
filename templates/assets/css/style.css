@@ -2686,6 +2686,197 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   margin-top: -4px;
 }
 
+/* 卡片上的"了解更多"链接（点击滚动到下方详情区块） */
+.member-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  transition: gap 0.25s var(--ease), color 0.2s ease;
+}
+
+.member-card__more:hover {
+  gap: 10px;
+  color: var(--brand-strong, var(--brand));
+}
+
+.member-card__more svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.member-card__more:hover svg {
+  transform: translateX(2px);
+}
+
+/* ===== 成员详情独立区块 ===== */
+.member-details {
+  margin-top: 12px;
+}
+
+.member-detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  padding: 40px;
+  margin-bottom: 24px;
+  background: var(--panel-bg, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  /* 锚点跳转时避开吸顶 header */
+  scroll-margin-top: calc(var(--header-height) + 24px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.member-detail:hover {
+  border-color: var(--brand-line, var(--line));
+  box-shadow: 0 12px 36px rgba(10, 35, 90, 0.05);
+}
+
+/* 左侧：大头像 + 元信息 */
+.member-detail__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.member-detail__avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(10, 124, 255, 0.12), rgba(0, 60, 171, 0.12));
+  box-shadow: 0 8px 24px -8px rgba(0, 82, 217, 0.25);
+}
+
+.member-detail__avatar--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.member-detail__avatar--fallback {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.02em;
+}
+
+.member-detail__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.member-detail__name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.member-detail__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.member-detail__dept {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--text-3);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* 右侧：富文本介绍 */
+.member-detail__content {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-2);
+}
+
+.member-detail__content > *:first-child {
+  margin-top: 0;
+}
+
+.member-detail__content > *:last-child {
+  margin-bottom: 0;
+}
+
+.member-detail__content p {
+  margin: 0 0 1em;
+}
+
+.member-detail__content strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.member-detail__content ul,
+.member-detail__content ol {
+  margin: 0.5em 0 1em;
+  padding-left: 1.5em;
+}
+
+.member-detail__content li {
+  margin-bottom: 0.4em;
+}
+
+/* 移动端：详情区块纵向堆叠 */
+@media (max-width: 720px) {
+  .member-detail {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .member-detail__side {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .member-detail__avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+  }
+
+  .member-detail__avatar--fallback {
+    font-size: 36px;
+  }
+
+  .member-detail__name {
+    font-size: 18px;
+  }
+
+  .member-detail__title {
+    font-size: 13px;
+  }
+
+  .member-detail__content {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
 .product-list {
   display: grid;
   gap: 18px;
