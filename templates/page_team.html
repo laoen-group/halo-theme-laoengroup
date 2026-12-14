@@ -14,84 +14,87 @@
       th:with="members=${theme.config?.team?.members},
                hasMembers=${members != null and not #lists.isEmpty(members)},
                memberIdxStr=${param.member != null ? param.member[0] : null},
-               isDetail=${hasMembers and memberIdxStr != null and memberIdxStr.matches('^[0-9]+$')},
-               memberIdx=${isDetail ? #numbers.parseInteger(memberIdxStr) : -1},
-               currentMember=${(isDetail and memberIdx >= 0 and memberIdx < #lists.size(members)) ? members[memberIdx] : null}">
+               isDetail=${hasMembers and memberIdxStr != null and not #strings.isEmpty(memberIdxStr)}">
 <th:block th:fragment="head">
-  <title th:if="${currentMember == null}"
+  <title th:if="${!isDetail}"
          th:text="#{pageTeam.title} + ' - ' + ${site.title}">管理团队</title>
-  <title th:if="${currentMember != null}"
-         th:text="|${currentMember.name} - #{pageTeam.title} - ${site.title}|">成员详情</title>
+  <title th:if="${isDetail}"
+         th:text="#{pageTeam.title} + ' - ' + ${site.title}">成员详情</title>
 </th:block>
 
 <th:block th:fragment="content">
 
   <!-- =====================================================
        详情视图：/team?member=N
+       用 th:each + 字符串匹配代替 parseInteger，避免 SpEL 工具方法缺失
        ===================================================== -->
-  <th:block th:if="${currentMember != null}">
-    <section class="page-hero page-hero--member">
-      <div class="container">
-        <div class="page-hero__inner">
-          <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
-            <a th:href="@{/}" th:text="#{common.home}">首页</a>
-            <span class="breadcrumb__sep">/</span>
-            <a th:href="@{/team}" th:text="#{pageTeam.title}">管理团队</a>
-            <span class="breadcrumb__sep">/</span>
-            <span th:text="${currentMember?.name ?: ''}">成员姓名</span>
-          </nav>
+  <th:block th:if="${isDetail}">
+    <th:block th:each="member, stat : ${members}"
+              th:if="${stat.index.toString() == memberIdxStr}">
+
+      <section class="page-hero page-hero--member">
+        <div class="container">
+          <div class="page-hero__inner">
+            <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+              <a th:href="@{/}" th:text="#{common.home}">首页</a>
+              <span class="breadcrumb__sep">/</span>
+              <a th:href="@{/team}" th:text="#{pageTeam.title}">管理团队</a>
+              <span class="breadcrumb__sep">/</span>
+              <span th:text="${member?.name ?: ''}">成员姓名</span>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-content">
+        <div class="container">
+          <article class="member-profile">
+            <!-- 左侧：大头像 -->
+            <div class="member-profile__side">
+              <div class="member-profile__avatar"
+                   th:classappend="${member == null or #strings.isEmpty(member.avatar)} ? ' member-profile__avatar--fallback' : ''">
+                <img th:if="${member != null and not #strings.isEmpty(member.avatar)}"
+                     th:src="${member.avatar}"
+                     th:alt="${member?.name ?: ''}" />
+                <span th:if="${member == null or #strings.isEmpty(member.avatar)}"
+                      th:text="${member != null and member.name != null and not #strings.isEmpty(member.name)
+                                 ? #strings.substring(member.name, 0, 1)
+                                 : '老'}">董</span>
+              </div>
+            </div>
+
+            <!-- 右侧：姓名 + 职位 + 部门 + 详细介绍 -->
+            <div class="member-profile__main">
+              <h1 class="member-profile__name" th:text="${member?.name ?: ''}">蔡崇信</h1>
+              <p class="member-profile__title" th:text="${member?.title ?: ''}">主席</p>
+              <p class="member-profile__dept"
+                 th:if="${member != null and not #strings.isEmpty(member.department)}"
+                 th:text="${member.department}">集团办公室</p>
+
+              <div class="member-profile__intro prose"
+                   th:if="${member != null and not #strings.isEmpty(member.intro)}"
+                   th:utext="${member.intro}">成员详细介绍</div>
+              <div class="member-profile__intro prose"
+                   th:if="${member != null and #strings.isEmpty(member.intro) and not #strings.isEmpty(member.desc)}"
+                   th:text="${member.desc}">一句话简介</div>
+
+              <a class="member-profile__back" th:href="@{/team}">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M11 18l-6-6 6-6" />
+                </svg>
+                <span th:text="#{pageTeam.backToList}">返回管理团队</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
-    </section>
-
-    <div class="page-content">
-      <div class="container">
-        <article class="member-profile">
-          <!-- 左侧：大头像 -->
-          <div class="member-profile__side">
-            <div class="member-profile__avatar"
-                 th:classappend="${#strings.isEmpty(currentMember?.avatar)} ? ' member-profile__avatar--fallback' : ''">
-              <img th:if="${not #strings.isEmpty(currentMember?.avatar)}"
-                   th:src="${currentMember.avatar}"
-                   th:alt="${currentMember?.name ?: ''}" />
-              <span th:if="${#strings.isEmpty(currentMember?.avatar)}"
-                    th:text="${currentMember?.name != null and not #strings.isEmpty(currentMember.name)
-                               ? #strings.substring(currentMember.name, 0, 1)
-                               : '老'}">董</span>
-            </div>
-          </div>
-
-          <!-- 右侧：姓名 + 职位 + 部门 + 详细介绍 -->
-          <div class="member-profile__main">
-            <h1 class="member-profile__name" th:text="${currentMember?.name ?: ''}">蔡崇信</h1>
-            <p class="member-profile__title" th:text="${currentMember?.title ?: ''}">主席</p>
-            <p class="member-profile__dept"
-               th:if="${not #strings.isEmpty(currentMember?.department)}"
-               th:text="${currentMember.department}">集团办公室</p>
-
-            <div class="member-profile__intro prose"
-                 th:if="${not #strings.isEmpty(currentMember?.intro)}"
-                 th:utext="${currentMember.intro}">成员详细介绍</div>
-            <div class="member-profile__intro prose"
-                 th:if="${#strings.isEmpty(currentMember?.intro) and not #strings.isEmpty(currentMember?.desc)}"
-                 th:text="${currentMember.desc}">一句话简介</div>
-
-            <a class="member-profile__back" th:href="@{/team}">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5M11 18l-6-6 6-6" />
-              </svg>
-              <span th:text="#{pageTeam.backToList}">返回管理团队</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
+    </th:block>
   </th:block>
 
   <!-- =====================================================
        列表视图：/team
        ===================================================== -->
-  <th:block th:if="${currentMember == null}">
+  <th:block th:if="${!isDetail}">
     <section class="page-hero">
       <div class="container">
         <div class="page-hero__inner">
