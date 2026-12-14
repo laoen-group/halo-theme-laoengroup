@@ -493,4 +493,84 @@
       link.rel = 'noopener noreferrer';
     }
   });
+
+  /* ---------------------------------------------------------
+   * 12. 管理团队：点击卡片弹出成员详情弹层
+   * ------------------------------------------------------- */
+  (function initMemberModal() {
+    var modal = document.getElementById('memberModal');
+    var modalBody = document.getElementById('memberModalBody');
+    if (!modal || !modalBody) return;
+
+    var lastTrigger = null;
+
+    function openModal(index, trigger) {
+      var tpl = document.getElementById('member-intro-' + index);
+      if (!tpl) return;
+      modalBody.innerHTML = '';
+      modalBody.appendChild(tpl.content.cloneNode(true));
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      body.classList.add('member-modal-open');
+      lastTrigger = trigger || null;
+      var closeBtn = modal.querySelector('.member-modal__close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      body.classList.remove('member-modal-open');
+      modalBody.innerHTML = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    document.querySelectorAll('.member-card[data-has-intro="true"]').forEach(function (card) {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      var name = card.getAttribute('data-member-name') || '';
+      card.setAttribute('aria-label', '查看 ' + name + ' 的详细介绍');
+
+      function trigger() {
+        var idx = card.getAttribute('data-member-index');
+        if (idx != null) openModal(idx, card);
+      }
+
+      card.addEventListener('click', trigger);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
+
+    modal.querySelectorAll('[data-member-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !modal.classList.contains('is-open')) return;
+      var focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  })();
 })();
