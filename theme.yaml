@@ -20,7 +20,7 @@ spec:
   issues: https://gitee.com/laoen/theme-laoen/issues
   settingName: theme-laoen-setting
   configMapName: theme-laoen-configmap
-  version: 1.0.1
+  version: 1.0.2
   requires: ">=2.26.0"
   license:
     - name: "Proprietary"

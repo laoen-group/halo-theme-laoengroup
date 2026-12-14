@@ -4224,3 +4224,411 @@ body.member-modal-open {
     display: block;
   }
 }
+
+/* ==========================================================================
+   手机端体验加固（追加到末尾，覆盖遗留问题）
+   目标：触控目标 ≥ 44px、iOS 防自动缩放、安全区适配、长内容不撑爆
+   ========================================================================== */
+
+/* 1. 去除移动端 tap 高亮 + 优化触摸反馈 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a, button, input, select, textarea, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* 2. 触控目标 ≥ 44px（iOS HIG / Android Material 规范） */
+@media (max-width: 720px) {
+  .btn,
+  .icon-btn,
+  .btn--sm,
+  .btn--lg,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 文字链接：增加纵向 padding 让可点区域达标 */
+  .site-nav__link,
+  .breadcrumb a,
+  .post-body a,
+  .prose a,
+  .page-numbers a,
+  .pagination a {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 面包屑分隔符保留原样 */
+  .breadcrumb__sep {
+    padding: 0;
+  }
+
+  /* 导航菜单在移动端高度拉满，方便拇指操作 */
+  .site-nav__list .site-nav__link {
+    padding: 14px 0;
+    font-size: 16px;
+  }
+
+  /* 表单元素：min-height 44 + 字号 ≥ 16px（防 iOS 聚焦时自动放大） */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="number"],
+  input[type="password"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  textarea,
+  select {
+    min-height: 44px;
+    font-size: 16px;      /* ≥ 16px 阻止 iOS Safari 自动 zoom in */
+    padding: 10px 14px;
+    line-height: 1.5;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  /* checkbox / radio 标签也可点 */
+  label {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    margin-right: 8px;
+  }
+
+  /* 安全区适配：iPhone 刘海屏 / 底部 home 指示器 */
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .site-footer {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* 弹层固定底部按钮避开 home 指示器 */
+  .member-modal__panel,
+  .search-panel,
+  [class*="popover"] {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* 长内容不撑爆：表格、代码块、富文本里的图片 */
+  .prose table,
+  .post-body table,
+  .page-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+  }
+
+  .prose pre,
+  .post-body pre,
+  .page-content pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 13px;
+    padding: 14px;
+    border-radius: 8px;
+    max-width: 100%;
+  }
+
+  .prose code,
+  .post-body code {
+    word-break: break-word;
+    font-size: 13px;
+  }
+
+  /* 长 URL、邮箱、英文长串强制换行 */
+  .prose a,
+  .post-body a,
+  .page-content a,
+  .post-card__title,
+  .post-card__excerpt,
+  .case-card__result,
+  .member-card__desc {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* 富文本里的图片、视频、iframe 自适应 */
+  .prose img,
+  .prose video,
+  .prose iframe,
+  .post-body img,
+  .post-body video,
+  .post-body iframe,
+  .page-content img,
+  .page-content video,
+  .page-content iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.5em auto;
+  }
+
+  /* iframe 高度按 16:9 自适应（如视频嵌入） */
+  .prose iframe[src*="youtube"],
+  .prose iframe[src*="bilibili"],
+  .prose iframe[src*="vimeo"] {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 标签云：字号分级缩小 */
+  .tag-cloud a,
+  .tag-list a {
+    font-size: 12px;
+    padding: 6px 12px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 评论表单：输入框横向拉满 */
+  .comment-form input,
+  .comment-form textarea,
+  .comment-form select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 产品/案例/优势等网格统一堆叠 */
+  .advantage-list,
+  .case-grid,
+  .business-grid,
+  .post-grid,
+  .value-grid,
+  .honor-grid,
+  .term-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* CTA 区块：按钮纵向堆叠并占满 */
+  .cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .cta__actions .btn,
+  .cta__actions .cta__phone {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 驾驶舱 cockpit 在移动端整段隐藏（固定宽度不适合窄屏） */
+  .cockpit {
+    display: none;
+  }
+
+  /* 分页：数字按钮间距更宽松 */
+  .pagination,
+  .page-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .pagination a,
+  .pagination span,
+  .page-numbers a,
+  .page-numbers span {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 文章卡片：封面比例 16:9，标题字号缩 */
+  .post-card__cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .post-card__title {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .post-card__excerpt {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* 时间线：轴线贴近左缘，卡片间距收紧 */
+  .timeline {
+    padding-left: 16px;
+  }
+
+  /* 关于我们：双栏改单栏 */
+  .about-intro {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 联系页：卡片纵向堆叠 */
+  .contact-grid,
+  .contact-info {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 表单字段间距加大，避免误触 */
+  .form-field {
+    margin-bottom: 18px;
+  }
+
+  .form-field__label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* 团队成员详情弹层：占满屏宽 + 安全区 */
+  .member-modal {
+    padding: 0;
+  }
+
+  .member-modal__panel {
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .member-modal__body {
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .member-modal__close {
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+  }
+
+  /* 字号下限：避免移动端字号过小导致可读性差 */
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* 段落排版优化 */
+  p {
+    orphans: 2;
+    widows: 2;
+  }
+}
+
+/* 3. 超小屏（iPhone SE 等 375px 以下）额外收紧 */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  .member-card__avatar {
+    aspect-ratio: 4 / 5;
+  }
+
+  .member-profile__name {
+    font-size: 24px;
+  }
+
+  .member-profile__title {
+    font-size: 14px;
+  }
+
+  .post-hero h1,
+  .page-hero h1 {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .post-hero .page-hero__desc,
+  .page-hero .page-hero__desc {
+    font-size: 14px;
+  }
+
+  /* 页脚列纵向堆叠 */
+  .footer__cols,
+  .footer__top {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 4. 横屏手机：紧凑 header + 更高内容区 */
+@media (max-width: 920px) and (orientation: landscape) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero__title {
+    font-size: 32px;
+  }
+}
+
+/* 5. 减少动画：用户系统设置"减少动态效果"时 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 6. 深色模式下的触控目标边框增强（保证对比度） */
+@media (max-width: 720px) {
+  [data-theme="dark"] .btn,
+  [data-theme="dark"] .icon-btn {
+    border-width: 1.5px;
+  }
+}
