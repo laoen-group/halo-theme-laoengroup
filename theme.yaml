@@ -36,3 +36,6 @@ spec:
       - name: 联系我们
         description: 联系方式、集团地址与在线留言
         file: page_contact.html
+      - name: 管理团队
+        description: 核心管理团队、高管介绍与管理理念
+        file: page_team.html

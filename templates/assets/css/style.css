@@ -2486,6 +2486,116 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   color: var(--text-3);
 }
 
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.member-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(600px 180px at 50% -20%, var(--brand-soft), transparent 70%);
+  opacity: 0.6;
+}
+
+.member-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-soft-2);
+  box-shadow: var(--shadow);
+}
+
+.member-card__avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--brand);
+  background: linear-gradient(135deg, var(--brand-soft), var(--brand-soft-2));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.member-card__avatar--fallback {
+  flex-shrink: 0;
+}
+
+.member-card__avatar.is-hidden {
+  display: none;
+}
+
+.member-card__avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.member-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member-card__name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.member-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.member-card__dept {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--brand-soft);
+  border-radius: 999px;
+  line-height: 1.8;
+}
+
+.member-card__desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
 .product-list {
   display: grid;
   gap: 18px;
@@ -3288,6 +3398,10 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .member-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .advantage-layout {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -3393,6 +3507,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) {
   .post-grid,
   .value-grid,
   .honor-grid,
+  .member-grid,
   .term-grid {
     grid-template-columns: 1fr;
   }

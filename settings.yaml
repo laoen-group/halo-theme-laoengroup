@@ -462,6 +462,109 @@ spec:
               name: title
               label: 荣誉名称
 
+    - group: team
+      label: 管理团队
+      formSchema:
+        - $formkit: text
+          name: hero_title
+          label: 页面标题
+          value: 管理团队
+        - $formkit: textarea
+          name: hero_desc
+          label: 页面描述
+          value: 老恩集团的管理团队由来自产业、技术与资本领域的资深从业者组成，以长期主义的视野驱动集团持续发展。
+        - $formkit: text
+          name: section_title
+          label: 高管团队区块标题
+          value: 核心管理团队
+        - $formkit: textarea
+          name: section_desc
+          label: 高管团队区块描述
+          value: 汇聚来自产业一线与技术前沿的资深管理者，共同把老恩的技术理想落到每一个客户现场。
+        - $formkit: array
+          name: members
+          label: 管理团队成员
+          value:
+            - name: 董建国
+              title: 董事长 / CEO
+              department: 集团办公室
+              avatar: ""
+              desc: 集团创始人，拥有二十余年产业数字化与企业经营管理经验，是老恩集团长期主义战略的提出者。
+            - name: 李明辉
+              title: 董事 / CTO
+              department: 技术委员会
+              avatar: ""
+              desc: 前某大型制造企业数字化总监，主导了集团工业互联网与数据中台产品体系的规划与落地。
+            - name: 王文静
+              title: 董事 / CFO
+              department: 财务管理中心
+              avatar: ""
+              desc: 注册会计师，拥有丰富的集团型企业财务管理与资本运作经验，负责集团财务与资本战略。
+            - name: 张建军
+              title: 副总裁
+              department: 智能物联事业部
+              avatar: ""
+              desc: 深耕工业自动化领域多年，带领团队交付了百余项智能制造与智慧园区项目。
+            - name: 陈晓燕
+              title: 副总裁
+              department: 绿色能源事业部
+              avatar: ""
+              desc: 能源领域资深专家，推动集团绿色能源业务从示范项目走向规模化落地。
+            - name: 赵鹏飞
+              title: 副总裁
+              department: 企业服务中心
+              avatar: ""
+              desc: 资深咨询顾问出身，负责集团售前、实施与客户成功体系建设。
+          children:
+            - $formkit: text
+              name: name
+              label: 姓名
+            - $formkit: text
+              name: title
+              label: 职位
+            - $formkit: text
+              name: department
+              label: 所属部门（可选）
+            - $formkit: attachment
+              name: avatar
+              label: 头像照片（可选）
+              help: 建议尺寸 400×400，留空则显示首字母占位
+              accepts:
+                - "image/png"
+                - "image/jpeg"
+                - "image/webp"
+                - "image/svg+xml"
+            - $formkit: textarea
+              name: desc
+              label: 个人简介（可选）
+        - $formkit: text
+          name: values_title
+          label: 管理理念区块标题
+          value: 管理理念
+        - $formkit: textarea
+          name: values_desc
+          label: 管理理念区块描述
+          value: 我们相信好的管理不是控制，而是让每个人都在自己擅长的位置上创造更大的价值。
+        - $formkit: array
+          name: values
+          label: 管理理念
+          value:
+            - title: 长期主义
+              desc: 不追求短期指标亮眼，更在意五年、十年后客户仍愿意和我们合作。
+            - title: 人才优先
+              desc: 老恩最重要的资产是人。好的环境会让好的人在这里长出更好的能力。
+            - title: 一线听得见
+              desc: 管理者必须走进客户现场、走进产线机房，让决策的依据来自真实世界。
+            - title: 结果共担
+              desc: 每一个交付项目的成败，从销售、交付到管理层共同承担、共同复盘。
+          children:
+            - $formkit: text
+              name: title
+              label: 标题
+            - $formkit: textarea
+              name: desc
+              label: 说明
+
     - group: contact
       label: 联系与留言
       formSchema:
