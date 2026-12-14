@@ -3,148 +3,188 @@
   Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
   软件名称：老恩集团官方网站主题软件 / 版本：V1.0
   著作权人：盐城老恩科技集团股份有限公司
+
+  管理团队页面（阿里风格）：
+    - 列表视图：/team               → 大头像卡片网格，点击卡片进入详情
+    - 详情视图：/team?member=N      → 该成员的完整简历页
 -->
 <html lang="zh-CN"
       xmlns:th="https://www.thymeleaf.org"
-      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}"
+      th:with="members=${theme.config?.team?.members},
+               hasMembers=${members != null and not #lists.isEmpty(members)},
+               memberIdxStr=${param.member != null ? param.member[0] : null},
+               isDetail=${hasMembers and memberIdxStr != null and memberIdxStr.matches('^[0-9]+$')},
+               memberIdx=${isDetail ? #numbers.parseInteger(memberIdxStr) : -1},
+               currentMember=${(isDetail and memberIdx >= 0 and memberIdx < #lists.size(members)) ? members[memberIdx] : null}">
 <th:block th:fragment="head">
-  <title th:text="#{pageTeam.title} + ' - ' + ${site.title}">管理团队</title>
+  <title th:if="${currentMember == null}"
+         th:text="#{pageTeam.title} + ' - ' + ${site.title}">管理团队</title>
+  <title th:if="${currentMember != null}"
+         th:text="|${currentMember.name} - #{pageTeam.title} - ${site.title}|">成员详情</title>
 </th:block>
+
 <th:block th:fragment="content">
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__inner">
-        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
-          <a th:href="@{/}" th:text="#{common.home}">首页</a>
-          <span class="breadcrumb__sep">/</span>
-          <span th:text="#{pageTeam.title}">管理团队</span>
-        </nav>
-        <h1 th:text="${theme.config?.team?.hero_title ?: (singlePage.spec.title ?: #messages.msg('pageTeam.heroFallback'))}">管理团队</h1>
-        <p class="page-hero__desc"
-           th:text="${theme.config?.team?.hero_desc ?: '老恩集团的管理团队由来自产业、技术与资本领域的资深从业者组成，以长期主义的视野驱动集团持续发展。'}">
-          老恩集团的管理团队由来自产业、技术与资本领域的资深从业者组成，以长期主义的视野驱动集团持续发展。
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <div class="page-content">
-    <div class="container">
-      <div class="page-sections">
-
-        <!-- 团队介绍正文（允许页面正文覆盖） -->
-        <div class="prose" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}"
-             th:utext="${singlePage.content.content}">团队介绍正文</div>
-
-        <!-- 高管团队：腾讯风格大头像卡片，点击弹层查看详细介绍 -->
-        <section th:if="${theme.config?.team?.members != null and not #lists.isEmpty(theme.config?.team.members)}">
-          <div class="section-heading">
-            <span class="section-heading__eyebrow">EXECUTIVE TEAM</span>
-            <h2 th:text="${theme.config?.team?.section_title ?: #messages.msg('pageTeam.execTitle')}">核心管理团队</h2>
-            <p th:text="${theme.config?.team?.section_desc ?: #messages.msg('pageTeam.execDesc')}">汇聚来自产业一线与技术前沿的资深管理者，共同把老恩的技术理想落到每一个客户现场。</p>
-          </div>
-          <div class="member-grid">
-            <article class="member-card"
-                     th:each="member, stat : ${theme.config?.team.members}"
-                     th:id="|member-card-${stat.index}|"
-                     th:attr="data-member-index=${stat.index},data-has-intro=${member != null and not #strings.isEmpty(member.intro)} ? 'true' : 'false',data-member-name=${member?.name ?: ''}">
-
-              <!-- 大头像（照片，3:4 竖版） -->
-              <div class="member-card__avatar member-card__avatar--photo"
-                   th:if="${member != null and not #strings.isEmpty(member.avatar)}">
-                <img class="member-card__avatar-img"
-                     th:src="${member.avatar}"
-                     th:alt="${member.name ?: ''}"
-                     loading="lazy" />
-              </div>
-
-              <!-- 大头像占位（无照片时用姓名首字母） -->
-              <div class="member-card__avatar member-card__avatar--fallback"
-                   th:if="${member != null and #strings.isEmpty(member.avatar)}">
-                <span class="member-card__avatar-placeholder"
-                      th:text="${member.name != null and not #strings.isEmpty(member.name)
-                                ? #strings.substring(member.name, 0, 1)
-                                : '老'}">董</span>
-              </div>
-
-              <!-- 姓名 + 职位 + 部门 + 一句话简介 -->
-              <div class="member-card__body">
-                <h3 class="member-card__name" th:text="${member?.name ?: ''}">董建国</h3>
-                <p class="member-card__title" th:text="${member?.title ?: ''}">董事长 / CEO</p>
-                <p class="member-card__dept"
-                   th:if="${member != null and not #strings.isEmpty(member.department)}"
-                   th:text="${member.department}">集团办公室</p>
-                <p class="member-card__desc"
-                   th:if="${member != null and not #strings.isEmpty(member.desc)}"
-                   th:text="${member.desc}">集团创始人。</p>
-              </div>
-            </article>
-          </div>
-        </section>
-        <div class="empty-state"
-             th:if="${theme.config?.team?.members == null or #lists.isEmpty(theme.config?.team.members)}">
-          <p th:text="#{pageTeam.empty}">请先在主题设置中配置管理团队成员。</p>
+  <!-- =====================================================
+       详情视图：/team?member=N
+       ===================================================== -->
+  <th:block th:if="${currentMember != null}">
+    <section class="page-hero page-hero--member">
+      <div class="container">
+        <div class="page-hero__inner">
+          <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+            <a th:href="@{/}" th:text="#{common.home}">首页</a>
+            <span class="breadcrumb__sep">/</span>
+            <a th:href="@{/team}" th:text="#{pageTeam.title}">管理团队</a>
+            <span class="breadcrumb__sep">/</span>
+            <span th:text="${currentMember?.name ?: ''}">成员姓名</span>
+          </nav>
         </div>
+      </div>
+    </section>
 
-        <!-- 成员详情弹层（点击卡片触发）：数据用 <template> 内嵌，JS 读取后填入 Modal -->
-        <th:block th:each="member, stat : ${theme.config?.team.members}"
-                  th:if="${member != null and not #strings.isEmpty(member.intro)}">
-          <template th:id="|member-intro-${stat.index}|" class="member-intro-tpl">
-            <div class="member-modal__profile">
-              <div class="member-modal__avatar"
-                   th:classappend="${#strings.isEmpty(member.avatar)} ? ' member-modal__avatar--fallback' : ''">
-                <img th:if="${not #strings.isEmpty(member.avatar)}"
-                     th:src="${member.avatar}"
-                     th:alt="${member.name ?: ''}" />
-                <span th:if="${#strings.isEmpty(member.avatar)}"
-                      th:text="${member.name != null and not #strings.isEmpty(member.name)
-                                 ? #strings.substring(member.name, 0, 1)
-                                 : '老'}">董</span>
-              </div>
-              <div class="member-modal__meta">
-                <h3 th:text="${member?.name ?: ''}">董建国</h3>
-                <p th:text="${member?.title ?: ''}">董事长 / CEO</p>
-                <span th:if="${not #strings.isEmpty(member.department)}"
-                      th:text="${member.department}">集团办公室</span>
-              </div>
+    <div class="page-content">
+      <div class="container">
+        <article class="member-profile">
+          <!-- 左侧：大头像 -->
+          <div class="member-profile__side">
+            <div class="member-profile__avatar"
+                 th:classappend="${#strings.isEmpty(currentMember?.avatar)} ? ' member-profile__avatar--fallback' : ''">
+              <img th:if="${not #strings.isEmpty(currentMember?.avatar)}"
+                   th:src="${currentMember.avatar}"
+                   th:alt="${currentMember?.name ?: ''}" />
+              <span th:if="${#strings.isEmpty(currentMember?.avatar)}"
+                    th:text="${currentMember?.name != null and not #strings.isEmpty(currentMember.name)
+                               ? #strings.substring(currentMember.name, 0, 1)
+                               : '老'}">董</span>
             </div>
-            <div class="member-modal__intro prose" th:utext="${member.intro}"></div>
-          </template>
-        </th:block>
+          </div>
 
-        <!-- 弹层骨架（单实例，JS 填充内容） -->
-        <div class="member-modal" id="memberModal" role="dialog" aria-modal="true" aria-hidden="true">
-          <div class="member-modal__backdrop" data-member-modal-close></div>
-          <div class="member-modal__panel" role="document">
-            <button type="button" class="member-modal__close" data-member-modal-close aria-label="关闭">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 6l12 12M6 18L18 6" />
+          <!-- 右侧：姓名 + 职位 + 部门 + 详细介绍 -->
+          <div class="member-profile__main">
+            <h1 class="member-profile__name" th:text="${currentMember?.name ?: ''}">蔡崇信</h1>
+            <p class="member-profile__title" th:text="${currentMember?.title ?: ''}">主席</p>
+            <p class="member-profile__dept"
+               th:if="${not #strings.isEmpty(currentMember?.department)}"
+               th:text="${currentMember.department}">集团办公室</p>
+
+            <div class="member-profile__intro prose"
+                 th:if="${not #strings.isEmpty(currentMember?.intro)}"
+                 th:utext="${currentMember.intro}">成员详细介绍</div>
+            <div class="member-profile__intro prose"
+                 th:if="${#strings.isEmpty(currentMember?.intro) and not #strings.isEmpty(currentMember?.desc)}"
+                 th:text="${currentMember.desc}">一句话简介</div>
+
+            <a class="member-profile__back" th:href="@{/team}">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
               </svg>
-            </button>
-            <div class="member-modal__body" id="memberModalBody"></div>
+              <span th:text="#{pageTeam.backToList}">返回管理团队</span>
+            </a>
           </div>
-        </div>
-
-        <!-- 管理理念 -->
-        <section th:if="${theme.config?.team?.values != null and not #lists.isEmpty(theme.config?.team.values)}">
-          <div class="section-heading">
-            <span class="section-heading__eyebrow">OUR MANAGEMENT</span>
-            <h2 th:text="${theme.config?.team?.values_title ?: #messages.msg('pageTeam.valuesTitle')}">管理理念</h2>
-            <p th:text="${theme.config?.team?.values_desc ?: #messages.msg('pageTeam.valuesDesc')}">我们相信好的管理不是控制，而是让每个人都在自己擅长的位置上创造更大的价值。</p>
-          </div>
-          <div class="value-grid">
-            <div class="value-card" th:each="item, stat : ${theme.config?.team.values}">
-              <span th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
-              <h3 th:text="${item?.title ?: ''}">客户价值</h3>
-              <p th:text="${item?.desc ?: ''}">以客户经营结果为出发点。</p>
-            </div>
-          </div>
-        </section>
-
+        </article>
       </div>
     </div>
-  </div>
+  </th:block>
 
+  <!-- =====================================================
+       列表视图：/team
+       ===================================================== -->
+  <th:block th:if="${currentMember == null}">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+            <a th:href="@{/}" th:text="#{common.home}">首页</a>
+            <span class="breadcrumb__sep">/</span>
+            <span th:text="#{pageTeam.title}">管理团队</span>
+          </nav>
+          <h1 th:text="${theme.config?.team?.hero_title ?: (singlePage.spec.title ?: #messages.msg('pageTeam.heroFallback'))}">管理团队</h1>
+          <p class="page-hero__desc"
+             th:text="${theme.config?.team?.hero_desc ?: '老恩集团的管理团队由来自产业、技术与资本领域的资深从业者组成，以长期主义的视野驱动集团持续发展。'}">
+            老恩集团的管理团队由来自产业、技术与资本领域的资深从业者组成，以长期主义的视野驱动集团持续发展。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-content">
+      <div class="container">
+        <div class="page-sections">
+
+          <!-- 团队介绍正文（允许页面正文覆盖） -->
+          <div class="prose" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}"
+               th:utext="${singlePage.content.content}">团队介绍正文</div>
+
+          <!-- 高管团队卡片网格（阿里风：整卡可点 → 详情页） -->
+          <section th:if="${hasMembers}">
+            <div class="section-heading">
+              <span class="section-heading__eyebrow">EXECUTIVE TEAM</span>
+              <h2 th:text="${theme.config?.team?.section_title ?: #messages.msg('pageTeam.execTitle')}">核心管理团队</h2>
+              <p th:text="${theme.config?.team?.section_desc ?: #messages.msg('pageTeam.execDesc')}">汇聚来自产业一线与技术前沿的资深管理者，共同把老恩的技术理想落到每一个客户现场。</p>
+            </div>
+            <div class="member-grid">
+              <a class="member-card"
+                 th:each="member, stat : ${members}"
+                 th:href="@{|/team?member=${stat.index}|}"
+                 th:aria-label="|查看 ${member?.name ?: ''} 的详细介绍|">
+
+                <!-- 大头像（照片，3:4 竖版） -->
+                <div class="member-card__avatar member-card__avatar--photo"
+                     th:if="${member != null and not #strings.isEmpty(member.avatar)}">
+                  <img class="member-card__avatar-img"
+                       th:src="${member.avatar}"
+                       th:alt="${member.name ?: ''}"
+                       loading="lazy" />
+                </div>
+
+                <!-- 大头像占位（无照片时用姓名首字母） -->
+                <div class="member-card__avatar member-card__avatar--fallback"
+                     th:if="${member != null and #strings.isEmpty(member.avatar)}">
+                  <span class="member-card__avatar-placeholder"
+                        th:text="${member.name != null and not #strings.isEmpty(member.name)
+                                  ? #strings.substring(member.name, 0, 1)
+                                  : '老'}">董</span>
+                </div>
+
+                <!-- 姓名 + 职位 + 部门（极简排版） -->
+                <div class="member-card__body">
+                  <h3 class="member-card__name" th:text="${member?.name ?: ''}">董建国</h3>
+                  <p class="member-card__title" th:text="${member?.title ?: ''}">董事长 / CEO</p>
+                  <p class="member-card__dept"
+                     th:if="${member != null and not #strings.isEmpty(member.department)}"
+                     th:text="${member.department}">集团办公室</p>
+                </div>
+              </a>
+            </div>
+          </section>
+          <div class="empty-state" th:if="${!hasMembers}">
+            <p th:text="#{pageTeam.empty}">请先在主题设置中配置管理团队成员。</p>
+          </div>
+
+          <!-- 管理理念 -->
+          <section th:if="${theme.config?.team?.values != null and not #lists.isEmpty(theme.config?.team.values)}">
+            <div class="section-heading">
+              <span class="section-heading__eyebrow">OUR MANAGEMENT</span>
+              <h2 th:text="${theme.config?.team?.values_title ?: #messages.msg('pageTeam.valuesTitle')}">管理理念</h2>
+              <p th:text="${theme.config?.team?.values_desc ?: #messages.msg('pageTeam.valuesDesc')}">我们相信好的管理不是控制，而是让每个人都在自己擅长的位置上创造更大的价值。</p>
+            </div>
+            <div class="value-grid">
+              <div class="value-card" th:each="item, stat : ${theme.config?.team.values}">
+                <span th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+                <h3 th:text="${item?.title ?: ''}">客户价值</h3>
+                <p th:text="${item?.desc ?: ''}">以客户经营结果为出发点。</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </th:block>
+
+  <!-- 公共底部 CTA -->
   <section class="cta-section">
     <div class="container">
       <div class="cta reveal">
