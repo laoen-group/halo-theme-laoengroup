@@ -52,7 +52,8 @@ spec:
           name: logo_height
           label: Logo 显示高度（px）
           value: 36
-          validation: "required|min:16|max:120"
+          validation: "required|min:16|max:56"
+          help: 推荐 28–40px，最大 56px；超过 48px 会被自动压到 48px 以适配导航栏高度
         - $formkit: checkbox
           name: show_text
           label: 在 Logo 旁显示品牌文字（中文名 + 英文名）

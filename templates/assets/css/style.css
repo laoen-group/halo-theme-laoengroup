@@ -403,18 +403,20 @@ p {
 }
 
 .brand__mark svg {
-  width: var(--brand-logo-height, 36px);
-  height: var(--brand-logo-height, 36px);
+  width: min(var(--brand-logo-height, 36px), 48px);
+  height: min(var(--brand-logo-height, 36px), 48px);
   display: block;
 }
 
-/* Logo 图片：按长宽比自适应，高度受 --brand-logo-height 控制 */
+/* Logo 图片：按长宽比自适应，高度受 --brand-logo-height 控制
+   硬上限 48px：header-height 为 72px，预留上下各 12px 安全间距，
+   防止用户在设置里填入过大值导致 header 被撑爆 */
 .brand__img {
   display: block;
   width: auto;
-  height: var(--brand-logo-height, 36px);
+  height: min(var(--brand-logo-height, 36px), 48px);
   max-width: 220px;
-  max-height: var(--brand-logo-height, 36px);
+  max-height: min(var(--brand-logo-height, 36px), 48px);
   object-fit: contain;
   object-position: left center;
   flex-shrink: 0;
