@@ -8,12 +8,12 @@
       xmlns:th="https://www.thymeleaf.org"
       th:lang="${#locale.toLanguageTag}"
       th:fragment="html (head, content)"
-      th:attr="data-default-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-color-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-card-style=${theme.config?.appearance?.card_style ?: 'glass'},data-primary-color=${theme.config?.brand?.primary_color ?: '#0052D9'}"
-      th:style="|--brand: ${theme.config?.brand?.primary_color ?: '#0052D9'}; --container-width: ${theme.config?.appearance?.container_width ?: 1200}px;|">
+      th:attr="data-default-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-color-scheme=${theme.config?.appearance?.color_scheme ?: 'auto'},data-card-style=${theme.config?.appearance?.card_style ?: 'glass'},data-primary-color=${theme.config?.brand?.primary_color ?: '#6D28D9'}"
+      th:style="|--brand: ${theme.config?.brand?.primary_color ?: '#6D28D9'}; --container-width: ${theme.config?.appearance?.container_width ?: 1200}px;|">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" th:content="${theme.config?.brand?.primary_color ?: '#0052D9'}" content="#0052D9" />
+  <meta name="theme-color" th:content="${theme.config?.brand?.primary_color ?: '#6D28D9'}" content="#6D28D9" />
   <th:block th:if="${head != null}">
     <th:block th:replace="${head}" />
   </th:block>
@@ -34,7 +34,7 @@
       root.setAttribute('data-scheme-mode', scheme);
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta && effectiveDark) {
-        meta.setAttribute('content', '#060b16');
+        meta.setAttribute('content', '#0c0a12');
       }
     })();
   </script>

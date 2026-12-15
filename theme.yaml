@@ -13,7 +13,7 @@ spec:
   author:
     name: 盐城老恩科技集团股份有限公司
     website: https://www.laoen.group
-  description: 老恩集团官方网站主题。采用腾讯蓝科技风格，内置产品服务矩阵、新闻资讯、关于我们、联系表单、深色模式、站内搜索与响应式布局，适用于集团型企业官网。
+  description: 老恩集团官方网站主题。采用阿里巴巴官网式企业级视觉语言与紫色主题色，规整栅格、清晰信息层级，内置产品服务矩阵、新闻资讯、关于我们、联系表单、深色模式、站内搜索与响应式布局，适用于集团型企业官网。
   logo: /themes/theme-laoen/assets/images/logo-default.svg
   homepage: https://www.laoen.group
   repo: https://gitee.com/laoen/theme-laoen

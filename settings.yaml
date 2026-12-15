@@ -66,7 +66,8 @@ spec:
         - $formkit: color
           name: primary_color
           label: 品牌主色
-          value: "#0052D9"
+          help: 默认使用阿里巴巴官网式企业视觉的紫色；修改后按钮、链接、强调色与悬停态会同步联动
+          value: "#6D28D9"
 
     - group: appearance
       label: 外观与体验
