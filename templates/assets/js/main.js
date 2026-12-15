@@ -79,6 +79,13 @@
         closeNav();
       }
     });
+
+    // 视口放大到桌面宽度时复位，避免 body 一直处于 overflow: hidden
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && body.classList.contains('nav-open')) {
+        closeNav();
+      }
+    });
   }
 
   /* ---------------------------------------------------------
