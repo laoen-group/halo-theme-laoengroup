@@ -630,6 +630,286 @@ spec:
           label: 地图嵌入地址
           placeholder: 填写地图服务商提供的 iframe 地址，留空则不显示地图
 
+    - group: investor_relations
+      label: 投资者关系
+      formSchema:
+        - $formkit: text
+          name: hero_title
+          label: 页面标题
+          value: 投资者关系
+        - $formkit: textarea
+          name: hero_desc
+          label: 页面描述
+          value: 老恩集团以透明、规范的公司治理与持续稳健的经营，致力于为投资者创造长期价值。
+        - $formkit: text
+          name: section_title
+          label: 板块导航标题
+          value: 走进老恩，与我们同行
+        - $formkit: textarea
+          name: section_desc
+          label: 板块导航描述
+          value: 我们为您提供公司治理、财务披露、资本市场动态以及投资者联系方式，帮助您全面了解老恩集团的经营与发展。
+        - $formkit: array
+          name: governance
+          label: 公司治理亮点
+          value:
+            - title: 规范治理
+              desc: 严格按照上市公司治理准则建立三会运作体系，确保决策科学、执行高效、监督有力。
+            - title: 信息透明
+              desc: 按时保质披露定期报告与临时公告，保障所有投资者公平获取信息的权利。
+            - title: 合规经营
+              desc: 建立健全内控合规体系，涵盖财务、法务、信息安全与风险管理全领域。
+            - title: 长期主义
+              desc: 以技术投入和产业深耕为导向，追求可持续增长而非短期绩效。
+          children:
+            - $formkit: text
+              name: title
+              label: 标题
+            - $formkit: textarea
+              name: desc
+              label: 说明
+        - $formkit: array
+          name: financials
+          label: 财务数据（年度核心指标）
+          value:
+            - year: "2025"
+              revenue: 12.8
+              revenue_note: 营业收入（亿元）
+              growth: "+23%"
+              growth_note: 同比增长
+              highlight: 绿色能源业务同比增长 58%
+            - year: "2024"
+              revenue: 10.4
+              revenue_note: 营业收入（亿元）
+              growth: "+18%"
+              growth_note: 同比增长
+              highlight: 工业互联网平台服务客户突破 200 家
+            - year: "2023"
+              revenue: 8.8
+              revenue_note: 营业收入（亿元）
+              growth: "+15%"
+              growth_note: 同比增长
+              highlight: 智慧园区产品线规模化落地
+          children:
+            - $formkit: text
+              name: year
+              label: 年份
+            - $formkit: text
+              name: revenue
+              label: 核心数据值
+            - $formkit: text
+              name: revenue_note
+              label: 核心数据说明
+            - $formkit: text
+              name: growth
+              label: 增长率
+            - $formkit: text
+              name: growth_note
+              label: 增长率说明
+            - $formkit: textarea
+              name: highlight
+              label: 年度亮点
+        - $formkit: array
+          name: reports
+          label: 定期报告 / 公告
+          value:
+            - title: 2025 年度报告
+              type: 年度报告
+              date: "2026-04-28"
+              url: ""
+            - title: 2025 年第三季度报告
+              type: 季度报告
+              date: "2025-10-27"
+              url: ""
+            - title: 2025 年半年度报告
+              type: 半年度报告
+              date: "2025-08-26"
+              url: ""
+            - title: 2024 年度报告
+              type: 年度报告
+              date: "2025-04-30"
+              url: ""
+          children:
+            - $formkit: text
+              name: title
+              label: 报告标题
+            - $formkit: text
+              name: type
+              label: 报告类型
+            - $formkit: text
+              name: date
+              label: 发布日期
+            - $formkit: text
+              name: url
+              label: 下载 / 链接地址（留空则不显示下载按钮）
+        - $formkit: text
+          name: ir_title
+          label: 投资者联系区块标题
+          value: 投资者联系方式
+        - $formkit: textarea
+          name: ir_desc
+          label: 投资者联系区块描述
+          value: 如您对老恩集团的经营、财务或治理有任何疑问，欢迎通过以下方式与我们的投资者关系团队联系。
+        - $formkit: text
+          name: ir_phone
+          label: 投资者关系电话
+          value: 0515-8888 8888
+        - $formkit: text
+          name: ir_email
+          label: 投资者关系邮箱
+          value: ir@laoen.group
+        - $formkit: text
+          name: ir_address
+          label: 投资者关系地址
+          value: 江苏省盐城市盐南高新区老恩科技园 1 号楼 投资者关系部
+        - $formkit: text
+          name: ir_hours
+          label: 工作时间
+          value: 周一至周五 09:00 - 18:00
+
+    - group: esg
+      label: ESG 可持续发展
+      formSchema:
+        - $formkit: text
+          name: hero_title
+          label: 页面标题
+          value: ESG 可持续发展
+        - $formkit: textarea
+          name: hero_desc
+          label: 页面描述
+          value: 老恩集团相信，技术的力量终将回归人与自然。我们将在环境、社会与治理三个维度持续投入，以长期主义驱动可持续发展。
+        - $formkit: text
+          name: vision_title
+          label: 战略愿景标题
+          value: 用数字技术，让产业向绿色、向善、向未来
+        - $formkit: textarea
+          name: vision_desc
+          label: 战略愿景描述
+          value: 老恩集团以 ESG 理念嵌入业务全链路，从绿色产品研发到公益社区共建，从合规治理到员工关怀，每一项行动都是我们对未来的承诺。
+        - $formkit: array
+          name: pillars
+          label: ESG 三大支柱
+          value:
+            - pillar: E
+              pillar_name: 环境 Environment
+              title: 让数字技术成为降碳引擎
+              desc: 我们自身运营追求绿色低碳，也持续通过产品与方案帮助客户完成绿色转型。
+              items:
+                - name: 碳排核算与披露
+                  desc: 建立覆盖公司自身与供应链的碳排核算体系，逐年披露碳排数据。
+                - name: 绿色能源项目
+                  desc: 集团已投建分布式光伏电站，年发电量超过 200 万度，自供率持续提升。
+                - name: 客户绿色价值
+                  desc: 帮助制造企业通过能耗管理、余热回收等方案降低碳排放，累计服务客户年降碳数万吨。
+                - name: 绿色办公
+                  desc: 推行无纸化办公、绿色会议与节能办公设施，持续降低运营碳足迹。
+            - pillar: S
+              pillar_name: 社会 Social
+              title: 让技术惠及更多人、赋能更多行业
+              desc: 我们重视员工成长、客户成功、社区共建与产业生态的共同繁荣。
+              items:
+                - name: 员工成长
+                  desc: 建立完善的培训与晋升体系，为每一位员工提供技术与管理双路径成长机会。
+                - name: 客户成功
+                  desc: 以客户经营结果为目标，提供长期陪跑式服务，持续提升客户数字化投资回报。
+                - name: 社区公益
+                  desc: 积极参与教育扶贫、乡村振兴与应急救灾等公益活动，累计捐赠数百万元。
+                - name: 产业生态
+                  desc: 与合作伙伴共建开放生态，推动区域产业数字化能力整体提升。
+            - pillar: G
+              pillar_name: 治理 Governance
+              title: 以规范治理保障长期稳健
+              desc: 严格的治理结构是我们稳健经营、合规发展的基石。
+              items:
+                - name: 公司治理
+                  desc: 建立完善的三会运作体系，确保战略决策科学、执行监督有力。
+                - name: 合规内控
+                  desc: 覆盖财务、法务、信息安全与数据隐私的全流程内控体系。
+                - name: 数据安全
+                  desc: 严格遵守数据保护法规，建立完善的数据分类分级与安全审计机制。
+                - name: 商业伦理
+                  desc: 坚持诚信合规的商业准则，反对商业贿赂与不正当竞争。
+          children:
+            - $formkit: text
+              name: pillar
+              label: 支柱代号（E/S/G）
+            - $formkit: text
+              name: pillar_name
+              label: 支柱中文名
+            - $formkit: text
+              name: title
+              label: 支柱标题
+            - $formkit: textarea
+              name: desc
+              label: 支柱描述
+            - $formkit: array
+              name: items
+              label: 支柱要点（列表）
+              children:
+                - $formkit: text
+                  name: name
+                  label: 要点名称
+                - $formkit: textarea
+                  name: desc
+                  label: 要点描述
+        - $formkit: array
+          name: initiatives
+          label: ESG 行动与亮点项目
+          value:
+            - year: "2025"
+              title: 绿色工厂示范项目
+              desc: 与某大型制造企业共建绿色工厂，通过能耗分项计量与 AI 优化策略，实现综合能耗下降 18.6%。
+            - year: "2024"
+              title: 产业数字化人才公益培养计划
+              desc: 联合本地高校与行业协会，为青年工程师提供免费的工业互联网与数据中台培训，累计培养 300+ 人次。
+            - year: "2023"
+              title: 数据安全合规升级
+              desc: 完成全公司数据安全合规审计与升级，通过 ISO 27001 信息安全管理体系认证。
+            - year: "2022"
+              title: 乡村振兴结对帮扶
+              desc: 与盐城本地行政村建立结对帮扶关系，提供数字化培训、智慧农业与电商支持。
+          children:
+            - $formkit: text
+              name: year
+              label: 年份
+            - $formkit: text
+              name: title
+              label: 项目标题
+            - $formkit: textarea
+              name: desc
+              label: 项目描述
+        - $formkit: text
+          name: report_title
+          label: ESG 报告区块标题
+          value: 可持续发展报告
+        - $formkit: textarea
+          name: report_desc
+          label: ESG 报告区块描述
+          value: 老恩集团每年发布可持续发展报告，全面披露在环境、社会与治理方面的实践与成效。
+        - $formkit: array
+          name: reports
+          label: 报告列表
+          value:
+            - year: "2025"
+              title: 2025 年度可持续发展报告
+              url: ""
+            - year: "2024"
+              title: 2024 年度可持续发展报告
+              url: ""
+            - year: "2023"
+              title: 2023 年度可持续发展报告
+              url: ""
+          children:
+            - $formkit: text
+              name: year
+              label: 年份
+            - $formkit: text
+              name: title
+              label: 报告标题
+            - $formkit: text
+              name: url
+              label: 下载 / 链接地址（留空则不显示下载按钮）
+
     - group: footer
       label: 页脚与备案
       formSchema:

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
+  软件名称：老恩集团官方网站主题软件 / 版本：V1.0
+  著作权人：盐城老恩科技集团股份有限公司
+-->
+<html lang="zh-CN"
+      xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
+<th:block th:fragment="head">
+  <title th:text="#{pageEsg.title} + ' - ' + ${site.title}">ESG 可持续发展</title>
+</th:block>
+<th:block th:fragment="content">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="面包屑" th:aria-label="#{common.breadcrumb}">
+          <a th:href="@{/}" th:text="#{common.home}">首页</a>
+          <span class="breadcrumb__sep">/</span>
+          <span th:text="#{pageEsg.title}">ESG 可持续发展</span>
+        </nav>
+        <h1 th:text="${theme.config?.esg?.hero_title ?: #messages.msg('pageEsg.heroFallback')}">ESG 可持续发展</h1>
+        <p class="page-hero__desc"
+           th:text="${theme.config?.esg?.hero_desc ?: '老恩集团相信，技术的力量终将回归人与自然。我们将在环境、社会与治理三个维度持续投入，以长期主义驱动可持续发展。'}">
+          老恩集团相信，技术的力量终将回归人与自然。我们将在环境、社会与治理三个维度持续投入，以长期主义驱动可持续发展。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-content">
+    <div class="container">
+      <div class="page-sections">
+
+        <!-- 允许页面正文覆盖主题配置 -->
+        <div class="prose" th:if="${singlePage.content != null and not #strings.isEmpty(singlePage.content.content)}"
+             th:utext="${singlePage.content.content}">ESG 正文</div>
+
+        <!-- 战略愿景 -->
+        <section class="esg-vision">
+          <div class="container">
+            <div class="esg-vision__inner">
+              <span class="section-heading__eyebrow" th:text="#{pageEsg.visionEyebrow}">OUR VISION</span>
+              <h2 th:text="${theme.config?.esg?.vision_title ?: '用数字技术，让产业向绿色、向善、向未来'}">
+                用数字技术，让产业向绿色、向善、向未来
+              </h2>
+              <p th:text="${theme.config?.esg?.vision_desc ?: '老恩集团以 ESG 理念嵌入业务全链路，每一项行动都是我们对未来的承诺。'}">
+                老恩集团以 ESG 理念嵌入业务全链路，从绿色产品研发到公益社区共建，从合规治理到员工关怀，每一项行动都是我们对未来的承诺。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ESG 三大支柱 -->
+        <section th:if="${theme.config?.esg?.pillars != null and not #lists.isEmpty(theme.config?.esg.pillars)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow" th:text="#{pageEsg.pillarsEyebrow}">ESG PILLARS</span>
+            <h2 th:text="#{pageEsg.pillarsTitle}">E · S · G 三大支柱</h2>
+            <p th:text="#{pageEsg.pillarsDesc}">我们将 ESG 理念贯穿业务全链路，在每一个决策中都考虑长期价值与外部影响。</p>
+          </div>
+          <div class="esg-pillars">
+            <article class="esg-pillar" th:each="pillar : ${theme.config?.esg.pillars}">
+              <header class="esg-pillar__head" th:classappend="'esg-pillar__head--' + ${pillar.pillar}">
+                <span class="esg-pillar__code" th:text="${pillar.pillar}">E</span>
+                <div>
+                  <span class="esg-pillar__name" th:text="${pillar.pillar_name}">环境 Environment</span>
+                  <h3 th:text="${pillar.title}">让数字技术成为降碳引擎</h3>
+                </div>
+              </header>
+              <p class="esg-pillar__desc" th:text="${pillar.desc}">我们自身运营追求绿色低碳，也持续通过产品与方案帮助客户完成绿色转型。</p>
+
+              <ul class="esg-pillar__items" th:if="${pillar.items != null and not #lists.isEmpty(pillar.items)}">
+                <li class="esg-pillar__item" th:each="pi : ${pillar.items}">
+                  <strong th:text="${pi.name}">碳排核算与披露</strong>
+                  <p th:text="${pi.desc}">建立覆盖公司自身与供应链的碳排核算体系，逐年披露碳排数据。</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ESG 行动与亮点项目 -->
+        <section th:if="${theme.config?.esg?.initiatives != null and not #lists.isEmpty(theme.config?.esg.initiatives)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow" th:text="#{pageEsg.initiativesEyebrow}">OUR INITIATIVES</span>
+            <h2 th:text="#{pageEsg.initiativesTitle}">ESG 行动与亮点项目</h2>
+            <p th:text="#{pageEsg.initiativesDesc}">从绿色工厂到公益培养，从数据安全到乡村振兴，老恩在每一个领域持续前行。</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline__item" th:each="item : ${theme.config?.esg.initiatives}">
+              <span class="timeline__year" th:text="${item.year}">2025</span>
+              <div class="timeline__content">
+                <h3 th:text="${item.title}">绿色工厂示范项目</h3>
+                <p th:text="${item.desc}">与某大型制造企业共建绿色工厂，通过能耗分项计量与 AI 优化策略，实现综合能耗下降 18.6%。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 可持续发展报告 -->
+        <section th:if="${theme.config?.esg?.reports != null and not #lists.isEmpty(theme.config?.esg.reports)}">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow" th:text="#{pageEsg.reportsEyebrow}">SUSTAINABILITY REPORTS</span>
+            <h2 th:text="${theme.config?.esg?.report_title ?: #messages.msg('pageEsg.reportsTitle')}">可持续发展报告</h2>
+            <p th:text="${theme.config?.esg?.report_desc ?: '老恩集团每年发布可持续发展报告，全面披露在环境、社会与治理方面的实践与成效。'}">
+              老恩集团每年发布可持续发展报告，全面披露在环境、社会与治理方面的实践与成效。
+            </p>
+          </div>
+          <ul class="report-list">
+            <li class="report-list__item report-list__item--compact" th:each="item : ${theme.config?.esg.reports}">
+              <div class="report-list__meta">
+                <span class="report-list__year" th:text="${item.year}">2025</span>
+              </div>
+              <div class="report-list__main">
+                <h3 th:text="${item.title}">2025 年度可持续发展报告</h3>
+                <a class="report-list__download"
+                   th:if="${not #strings.isEmpty(item.url)}"
+                   th:href="${item.url}"
+                   target="_blank" rel="noopener"
+                   th:text="#{pageInvestor.download}">下载 / 查看</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta__copy">
+          <span class="section-heading__eyebrow">TECH FOR GOOD</span>
+          <h2 th:text="#{pageEsg.ctaTitle}">让技术的力量，走向更广阔的世界</h2>
+          <p th:text="#{pageEsg.ctaDesc}">我们正在寻找志同道合的伙伴，一起探索技术向善的可能性。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" th:href="@{/contact}" th:text="#{nav.contact}">联系我们</a>
+          <a class="btn btn--ghost btn--lg" th:href="@{/about}" th:text="#{nav.about}">了解老恩</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</th:block>
+</html>
