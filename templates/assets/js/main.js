@@ -495,82 +495,69 @@
   });
 
   /* ---------------------------------------------------------
-   * 12. 管理团队：点击卡片弹出成员详情弹层
+   * 12. 管理团队：hash 路由（列表 / 成员详情整页）
    * ------------------------------------------------------- */
-  (function initMemberModal() {
-    var modal = document.getElementById('memberModal');
-    var modalBody = document.getElementById('memberModalBody');
-    if (!modal || !modalBody) return;
+  (function initTeamRouter() {
+    var listView = document.getElementById('team-list');
+    var detailView = document.getElementById('team-detail');
+    var detailBody = document.getElementById('team-detail-body');
+    var detailCrumb = document.getElementById('team-detail-crumb');
+    if (!listView || !detailView || !detailBody) return;
 
-    var lastTrigger = null;
-
-    function openModal(index, trigger) {
-      var tpl = document.getElementById('member-intro-' + index);
-      if (!tpl) return;
-      modalBody.innerHTML = '';
-      modalBody.appendChild(tpl.content.cloneNode(true));
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      body.classList.add('member-modal-open');
-      lastTrigger = trigger || null;
-      var closeBtn = modal.querySelector('.member-modal__close');
-      if (closeBtn) closeBtn.focus();
+    function showList() {
+      detailView.hidden = true;
+      listView.hidden = false;
+      window.scrollTo(0, 0);
     }
 
-    function closeModal() {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      body.classList.remove('member-modal-open');
-      modalBody.innerHTML = '';
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
+    function showDetail(index) {
+      var tpl = document.getElementById('member-detail-' + index);
+      if (!tpl) {
+        showList();
+        return;
       }
-      lastTrigger = null;
+      detailBody.innerHTML = '';
+      detailBody.appendChild(tpl.content.cloneNode(true));
+      listView.hidden = true;
+      detailView.hidden = false;
+
+      var nameEl = detailBody.querySelector('.member-profile__name');
+      if (detailCrumb && nameEl) {
+        detailCrumb.textContent = nameEl.textContent.trim();
+      }
+      window.scrollTo(0, 0);
     }
 
-    document.querySelectorAll('.member-card[data-has-intro="true"]').forEach(function (card) {
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-      var name = card.getAttribute('data-member-name') || '';
-      card.setAttribute('aria-label', '查看 ' + name + ' 的详细介绍');
-
-      function trigger() {
-        var idx = card.getAttribute('data-member-index');
-        if (idx != null) openModal(idx, card);
+    function route() {
+      var m = location.hash.match(/^#member-(\d+)$/);
+      if (m) {
+        showDetail(m[1]);
+      } else {
+        showList();
       }
+    }
 
-      card.addEventListener('click', trigger);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          trigger();
-        }
+    // 无 intro 的卡片：点击不跳转（静默回列表）
+    document.querySelectorAll('.member-card[data-has-intro="false"]').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        e.preventDefault();
       });
     });
 
-    modal.querySelectorAll('[data-member-modal-close]').forEach(function (el) {
-      el.addEventListener('click', closeModal);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModal();
+    // 返回按钮（在 <template> 内动态插入，用事件委托处理）
+    document.addEventListener('click', function (e) {
+      var backBtn = e.target.closest('[data-team-back]');
+      if (!backBtn) return;
+      e.preventDefault();
+      showList();
+      if (history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      } else {
+        location.hash = '';
       }
     });
 
-    modal.addEventListener('keydown', function (e) {
-      if (e.key !== 'Tab' || !modal.classList.contains('is-open')) return;
-      var focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      if (!focusables.length) return;
-      var first = focusables[0];
-      var last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
+    window.addEventListener('hashchange', route);
+    route();
   })();
 })();
