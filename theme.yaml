@@ -20,7 +20,7 @@ spec:
   issues: https://gitee.com/laoen/theme-laoen/issues
   settingName: theme-laoen-setting
   configMapName: theme-laoen-configmap
-  version: 1.0.4
+  version: 1.0.5
   requires: ">=2.26.0"
   license:
     - name: "Proprietary"
@@ -39,3 +39,9 @@ spec:
       - name: 管理团队
         description: 核心管理团队、高管介绍与管理理念
         file: page_team.html
+      - name: 投资者关系
+        description: 公司治理、财务信息、投资者联系方式与资本市场动态
+        file: page_investor.html
+      - name: ESG 可持续发展
+        description: 环境、社会与公司治理信息，可持续发展战略与责任报告
+        file: page_esg.html
