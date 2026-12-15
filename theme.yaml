@@ -1,6 +1,6 @@
 # Copyright (c) 2026 盐城老恩科技集团股份有限公司. All rights reserved.
 # 软件名称：老恩集团官方网站主题软件
-# 软件版本：1.0.5
+# 软件版本：1.0.6
 # 著作权人：盐城老恩科技集团股份有限公司
 # 本文件属于老恩集团官方网站主题软件的组成部分，未经著作权人书面许可，任何单位或个人不得复制、修改、传播或用于商业用途。
 
@@ -13,14 +13,14 @@ spec:
   author:
     name: 盐城老恩科技集团股份有限公司
     website: https://www.laoen.group
-  description: 老恩集团官方网站主题。采用腾讯蓝科技风格，内置产品服务矩阵、新闻资讯、关于我们、联系表单、深色模式、站内搜索与响应式布局，适用于集团型企业官网。
+  description: 老恩集团官方网站主题。采用紫色科技风格，内置产品服务矩阵、新闻资讯、关于我们、投资者关系、ESG 可持续发展、联系表单、深色模式、站内搜索与响应式布局，适用于集团型企业官网。
   logo: /themes/theme-laoen/assets/images/logo-default.svg
   homepage: https://www.laoen.group
   repo: https://gitee.com/laoen/theme-laoen
   issues: https://gitee.com/laoen/theme-laoen/issues
   settingName: theme-laoen-setting
   configMapName: theme-laoen-configmap
-  version: 1.0.5
+  version: 1.0.6
   requires: ">=2.26.0"
   license:
     - name: "Proprietary"

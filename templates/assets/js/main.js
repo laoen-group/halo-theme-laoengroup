@@ -100,8 +100,8 @@
     root.setAttribute('data-scheme-mode', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      var brandColor = root.getAttribute('data-primary-color') || '#0052D9';
-      meta.setAttribute('content', theme === 'dark' ? '#060b16' : brandColor);
+      var brandColor = root.getAttribute('data-primary-color') || '#7C3AED';
+      meta.setAttribute('content', theme === 'dark' ? '#0b0718' : brandColor);
     }
   }
 
